@@ -10,6 +10,20 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+<!-- Filet de sécurité : affiche les erreurs JS à l'écran -->
+<script>
+window.addEventListener('error',function(e){
+  try{
+    var t=document.createElement('div');
+    t.style.cssText='position:fixed;bottom:140px;left:10px;right:10px;background:#ff3b30;color:#fff;padding:14px;border-radius:14px;font-size:13px;z-index:99999;font-family:ui-monospace,monospace;white-space:pre-wrap;max-height:50vh;overflow:auto;box-shadow:0 10px 40px rgba(0,0,0,.5)';
+    t.textContent='⚠️ Erreur JS\n'+(e.message||'?')+(e.filename?'\n'+e.filename.split('/').pop()+':'+e.lineno+':'+e.colno:'');
+    document.body.appendChild(t);
+    setTimeout(function(){t.remove()},12000);
+  }catch(_){}
+},true);
+</script>
+
 <style>
 @property --ang{syntax:'<angle>';initial-value:0deg;inherits:true}
 :root{
@@ -39,8 +53,6 @@ h1{font-size:36px;font-weight:800;letter-spacing:-.025em;line-height:1.05;margin
 .dpill svg{width:20px;height:20px}
 .sec{font-size:23px;font-weight:700;letter-spacing:-.015em;margin:34px 24px 14px}
 .fine{font-size:12px;color:var(--l3);margin:14px 28px;line-height:1.5}
-
-/* today card */
 .today{margin:0 20px;background:linear-gradient(160deg,#242428,#1a1a1d);border-radius:24px;padding:20px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;position:relative;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
 .today::after{content:"";position:absolute;right:-50px;top:-70px;width:200px;height:200px;background:radial-gradient(circle,rgba(10,132,255,.4),transparent 65%);pointer-events:none}
 .today .t1{font-size:12px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.06em}
@@ -53,8 +65,6 @@ h1{font-size:36px;font-weight:800;letter-spacing:-.025em;line-height:1.05;margin
 .pip.off::before{background:rgba(255,255,255,.1)}
 .today .big{font-size:48px;font-weight:800;letter-spacing:-.045em;line-height:1;text-align:right;font-variant-numeric:tabular-nums}
 .today .big small{font-size:17px;color:var(--l2);font-weight:600;letter-spacing:0}
-
-/* ring */
 #ringWrap{position:relative;height:420px;margin-top:14px;perspective:1200px;perspective-origin:50% 38%;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 #ringWrap:active{cursor:grabbing}
 #ringGlow{position:absolute;left:50%;top:42%;width:360px;height:360px;transform:translate(-50%,-50%);background:radial-gradient(circle,var(--pc,#0a84ff) 0%,transparent 66%);opacity:.34;filter:blur(28px);transition:background .6s;pointer-events:none}
@@ -69,8 +79,6 @@ h1{font-size:36px;font-weight:800;letter-spacing:-.025em;line-height:1.05;margin
 .dots{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:8px}
 .dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.25);transition:all .3s var(--spring)}
 .dots i.on{background:#fff;transform:scale(1.2);box-shadow:0 0 10px rgba(255,255,255,.5)}
-
-/* app store info */
 #pinfo{margin:14px 24px 0;animation:vslide .45s var(--ease)}
 .prow{display:flex;align-items:center;gap:16px}
 .picon{width:68px;height:68px;border-radius:16px;overflow:hidden;flex:none;position:relative;background:#111;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 8px 22px rgba(0,0,0,.5)}
@@ -89,8 +97,6 @@ h1{font-size:36px;font-weight:800;letter-spacing:-.025em;line-height:1.05;margin
 .pstat small{display:block;font-size:10.5px;font-weight:700;color:var(--l2);text-transform:uppercase;letter-spacing:.06em}
 .pstat b{display:block;font-size:20px;font-weight:700;margin-top:4px;letter-spacing:-.015em}
 .pstat span{display:block;font-size:12px;color:var(--l2);margin-top:2px}
-
-/* lists */
 .list{margin:0 20px;background:var(--bg2);border-radius:20px;overflow:hidden}
 .row{display:flex;align-items:center;gap:14px;padding:14px 18px;position:relative;transition:background .2s}
 .row+.row::before{content:"";position:absolute;left:66px;right:0;top:0;height:1px;background:var(--sep)}
@@ -104,16 +110,12 @@ h1{font-size:36px;font-weight:800;letter-spacing:-.025em;line-height:1.05;margin
 .pill:active{transform:scale(.92)}
 .pill.dis{background:rgba(255,255,255,.08);color:var(--l3);pointer-events:none}
 .pill svg{width:16px;height:16px}
-
-/* tab bar */
 #tabbar{position:absolute;left:0;right:0;bottom:0;z-index:30;display:flex;padding:10px 10px calc(env(safe-area-inset-bottom) + 16px);background:rgba(20,20,22,.78);backdrop-filter:blur(32px) saturate(180%);-webkit-backdrop-filter:blur(32px) saturate(180%);border-top:1px solid rgba(255,255,255,.1)}
 #tabbar button{flex:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10.5px;font-weight:600;color:#8e8e93;padding:6px 0;transition:color .22s,transform .22s var(--spring)}
 #tabbar button:active{transform:scale(.9)}
 #tabbar button svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:fill .22s}
 #tabbar button.on{color:var(--blue)}
 #tabbar button.on svg{fill:rgba(10,132,255,.22)}
-
-/* collection */
 .chips{display:flex;gap:9px;overflow-x:auto;padding:0 20px 14px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;background:var(--bg2);border:0;border-radius:99px;padding:8px 16px;font-size:14px;font-weight:600;color:var(--l2);display:flex;align-items:center;gap:7px;transition:all .22s var(--ease)}
@@ -128,8 +130,6 @@ h1{font-size:36px;font-weight:800;letter-spacing:-.025em;line-height:1.05;margin
 .cell:active{transform:scale(.94)}
 .cnt{position:absolute;right:-5px;top:-7px;background:var(--blue);font-size:11px;font-weight:800;border-radius:99px;padding:2px 8px;box-shadow:0 0 0 2px #000;z-index:4}
 .empty{grid-column:1/-1;text-align:center;color:var(--l2);padding:50px 20px;font-size:15px}
-
-/* shop */
 .hero{margin:0 20px;border-radius:28px;padding:26px;position:relative;overflow:hidden;min-height:210px;background:linear-gradient(145deg,#0a84ff,#5e5ce6 55%,#bf5af2);display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 20px 60px rgba(94,92,230,.25)}
 .hero .hg{position:absolute;right:-10px;top:-6px;width:180px;height:180px;opacity:.95;filter:drop-shadow(0 12px 24px rgba(0,0,0,.4));animation:flt 4s ease-in-out infinite}
 .hero .hc{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.88}
@@ -137,8 +137,6 @@ h1{font-size:36px;font-weight:800;letter-spacing:-.025em;line-height:1.05;margin
 .hero .get{background:#fff;color:#000;align-self:flex-start;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .hero .get.dis{background:rgba(255,255,255,.25);color:rgba(255,255,255,.85);box-shadow:none}
 @keyframes flt{50%{transform:translateY(-10px) rotate(4deg)}}
-
-/* profile */
 .me{display:flex;flex-direction:column;align-items:center;padding:12px 24px 12px}
 .avatar{width:104px;height:104px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#2a3a7a,#0a0d1e);display:grid;place-items:center;box-shadow:0 0 0 3px rgba(255,255,255,.12),0 16px 46px rgba(10,132,255,.35);animation:avfloat 5s ease-in-out infinite}
 @keyframes avfloat{50%{transform:translateY(-4px)}}
@@ -155,8 +153,6 @@ h1{font-size:36px;font-weight:800;letter-spacing:-.025em;line-height:1.05;margin
 .sw.on{background:#30d158}.sw.on::after{transform:translateX(20px)}
 .rb{height:6px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:8px}
 .rb i{display:block;height:100%;border-radius:9px;transition:width .8s var(--ease)}
-
-/* sheet / viewer / toast */
 #sheet{position:absolute;inset:0;z-index:80;display:none}
 #sheet.on{display:block}
 .sh-bg{position:absolute;inset:0;background:rgba(0,0,0,.55);animation:fade .28s;backdrop-filter:blur(4px)}
@@ -186,8 +182,6 @@ h1{font-size:36px;font-weight:800;letter-spacing:-.025em;line-height:1.05;margin
 .toast svg{width:18px;height:18px}
 @keyframes tin{from{transform:translateY(-30px) scale(.9);opacity:0}}
 @keyframes tout{to{transform:translateY(-20px);opacity:0}}
-
-/* ============ CARDS ============ */
 .cq{container-type:inline-size}
 .card{position:relative;width:100%;aspect-ratio:5/7}
 .face{position:absolute;inset:0;border-radius:6.2cqw;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;isolation:isolate}
@@ -233,8 +227,6 @@ h1{font-size:36px;font-weight:800;letter-spacing:-.025em;line-height:1.05;margin
 .back svg{position:absolute;inset:0;width:100%;height:100%}
 .ghost{background:#0d0d0f;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqw;color:rgba(255,255,255,.22);font-weight:800;font-size:11cqw}
 .ghost .gm{display:flex;opacity:.35}
-
-/* ============ OPEN STAGE ============ */
 #stage{position:absolute;inset:0;z-index:100;background:#000;display:none;overflow:hidden;--pc:#0a84ff;--pc2:#fff;user-select:none;-webkit-user-select:none;touch-action:none}
 #stage.show{display:block;animation:fade .4s}
 #st-bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,var(--pc),transparent 62%);opacity:.34;transition:opacity .8s}
@@ -341,7 +333,6 @@ h1{font-size:36px;font-weight:800;letter-spacing:-.025em;line-height:1.05;margin
 <div id="shell">
 
 <main>
-  <!-- PACKS -->
   <section id="v-packs" class="view active">
     <header class="hdr">
       <div><div class="cap" id="dateCap"></div><h1>Packs</h1></div>
@@ -359,7 +350,6 @@ h1{font-size:36px;font-weight:800;letter-spacing:-.025em;line-height:1.05;margin
     <p class="fine">Chaque pack contient 5 cartes. Les 3 premières places sont plus communes, les 2 dernières offrent de meilleures chances. Tu gagnes des points à chaque carte selon sa rareté.</p>
   </section>
 
-  <!-- COLLECTION -->
   <section id="v-coll" class="view">
     <header class="hdr"><div><div class="cap">TON ALBUM</div><h1>Collection</h1></div><button class="dpill" data-go="shop"><span class="gemi"></span><span class="dc">0</span><i>+</i></button></header>
     <div class="cprog"><div class="tt"><span>Cartes découvertes</span><span id="collStat"></span></div><div class="bar"><i id="collBar" style="width:0"></i></div></div>
@@ -368,13 +358,11 @@ h1{font-size:36px;font-weight:800;letter-spacing:-.025em;line-height:1.05;margin
     <div class="grid" id="grid"></div>
   </section>
 
-  <!-- SHOP -->
   <section id="v-shop" class="view">
     <header class="hdr"><div><div class="cap">DIAMANTS</div><h1>Boutique</h1></div><button class="dpill"><span class="gemi"></span><span class="dc">0</span></button></header>
     <div id="shopBody"></div>
   </section>
 
-  <!-- PROFILE -->
   <section id="v-me" class="view">
     <header class="hdr"><div><div class="cap">COMPTE</div><h1>Profil</h1></div></header>
     <div id="meBody"></div>
@@ -388,7 +376,6 @@ h1{font-size:36px;font-weight:800;letter-spacing:-.025em;line-height:1.05;margin
   <button data-tab="me"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4-6.5 8-6.5s7 2 8 6.5"/></svg>Profil</button>
 </nav>
 
-<!-- OPEN STAGE -->
 <div id="stage">
   <div id="st-bg"></div>
   <div id="st-bar">
@@ -670,8 +657,8 @@ function startMusic(){
   const playChord=()=>{
    if(!mactive) return;
    const now=mctx.currentTime,ch=CHORDS[ci%CHORDS.length];ci++;
-   ch.forEach((f,i)=>{
-    [1,1.003,0.997].forEach((det,di)=>{
+   ch.forEach(f=>{
+    [1,1.003,0.997].forEach(det=>{
      const o=mctx.createOscillator(),g=mctx.createGain();
      o.type='sine';o.frequency.value=f*det;
      g.gain.setValueAtTime(0,now);
@@ -699,7 +686,7 @@ function startMusic(){
   mtimers.push(setInterval(playChord,7500));
   mtimers.push(setInterval(()=>{if(Math.random()<.7)arp()},2400));
   mactive=true;
- }catch(e){}
+ }catch(e){console.warn('[music]',e)}
 }
 function stopMusic(){
  if(!mactive) return;
@@ -707,7 +694,6 @@ function stopMusic(){
  try{mmaster.gain.cancelScheduledValues(mctx.currentTime);mmaster.gain.linearRampToValueAtTime(0,mctx.currentTime+.9)}catch(e){}
  mactive=false;
 }
-function restartMusic(){stopMusic();setTimeout(startMusic,300)}
 
 /* ================= toast / sheet ================= */
 function toast(html){const t=document.createElement('div');t.className='toast';t.innerHTML=html;$('#toasts').appendChild(t);setTimeout(()=>t.remove(),3100)}
@@ -927,7 +913,7 @@ function commitPack(p){
  save();st.lvl={before,after,reward};return cards;
 }
 function noOpens(){
- sheet('Plus d'ouvertures aujourd'hui',`Tu as utilisé tes ${DAILY} ouvertures gratuites. Reviens demain, ou achète une ouverture supplémentaire.`,[
+ sheet("Plus d'ouvertures aujourd'hui",`Tu as utilisé tes ${DAILY} ouvertures gratuites. Reviens demain, ou achète une ouverture supplémentaire.`,[
   {label:`Ouvrir maintenant · ${OPEN_COST} ${gemSVG(20)}`,fn:()=>{if(S.diamonds<OPEN_COST){toast('Pas assez de diamants');setTab('shop');return}S.diamonds-=OPEN_COST;S.bonus++;save();renderHome();sfx.coin();toast('+1 ouverture ajoutée')}},
   {label:'Plus tard',cls:'sbtn g'}]);
 }
@@ -967,7 +953,6 @@ $('#st-close').onclick=()=>{
  else if(st.state==='summary')closeStage();
 };
 
-/* ---- cutting ---- */
 const hit=$('#cuthit');let cutDown=false,minX=0,maxX=0,lastTick=0;
 hit.addEventListener('pointerdown',e=>{
  if(st.state!=='cut')return;cutDown=true;A();
@@ -1106,15 +1091,13 @@ function showSummary(){
 }
 
 /* ================= init ================= */
-renderRates();renderHome();
+try{renderRates();renderHome()}catch(err){console.error('init error',err)}
 
-/* Music starts on first user gesture */
 let musicStarted=false;
 function tryStartMusic(){if(!musicStarted&&S.music){startMusic();musicStarted=true}}
 document.addEventListener('pointerdown',tryStartMusic,{once:true});
 document.addEventListener('keydown',tryStartMusic,{once:true});
 
-/* subtle hover sound on main interactive elements */
 document.addEventListener('pointerover',e=>{
  if(e.target.closest('#tabbar button,.chip,.get,.pill,.dpill')&&!e.relatedTarget?.closest?.('button,.chip,.get,.pill,.dpill'))sfx.hover();
 });
