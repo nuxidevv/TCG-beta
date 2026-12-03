@@ -10,6 +10,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+<!-- Intercepteur d'erreurs pour le debug -->
+<script>
+window.addEventListener('error', function(e) {
+  var err = document.createElement('div');
+  err.style.cssText = 'position:fixed;top:0;left:0;right:0;background:#ff3b30;color:white;z-index:99999;padding:10px;font-family:monospace;font-size:12px;text-align:center;';
+  err.textContent = '⚠️ Erreur : ' + e.message + ' (Ligne ' + e.lineno + ')';
+  document.body.appendChild(err);
+});
+</script>
+
 <style>
 @property --ang{syntax:'<angle>';initial-value:0deg;inherits:true}
 :root{
@@ -204,11 +215,6 @@ h1{font-size:36px;font-weight:800;letter-spacing:-.025em;line-height:1.05;margin
 .r4{--frame:linear-gradient(145deg,#fff3b0,#e0a01a 50%,#ffe27a)}
 .r5{--frame:conic-gradient(from var(--ang),#ff4fa3,#ffb347,#fff35c,#52ff9a,#4fc3ff,#b266ff,#ff4fa3);animation:angspin 4s linear infinite}
 @keyframes angspin{to{--ang:360deg}}
-.e-feu{--t1:#fff1e6;--t2:#ffc49a}
-.e-eau{--t1:#e8f7ff;--t2:#a5d6ff}
-.e-nature{--t1:#f0fbe6;--t2:#b7e79d}
-.e-foudre{--t1:#fffbe2;--t2:#ffe386}
-.e-ombre{--t1:#f3eaff;--t2:#cbb2f4}
 .cf{position:relative;width:100%;height:100%;border-radius:4.3cqw;background:linear-gradient(165deg,var(--t1),var(--t2));display:flex;flex-direction:column;padding:3cqw 3.4cqw 2.6cqw;gap:1.8cqw;overflow:hidden;color:#17171c;box-shadow:inset 0 0 0 .4cqw rgba(0,0,0,.18)}
 .c-top{display:flex;align-items:center;justify-content:space-between;height:9cqw}
 .c-nm{display:flex;align-items:center;gap:2cqw;font-weight:800;font-size:6.4cqw;letter-spacing:-.02em;min-width:0;white-space:nowrap}
@@ -423,18 +429,16 @@ h1{font-size:36px;font-weight:800;letter-spacing:-.025em;line-height:1.05;margin
 </div>
 
 <script>
-/* ================= utils ================= */
+/* ================= UTILS ================= */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const pad=n=>String(n).padStart(3,'0');
 let UID=0;
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function hash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
-const pad=n=>String(n).padStart(3,'0');
 
-/* ================= CONFIG ================= */
+/* ================= CONFIG & DATA ================= */
 const LOGO_URL = './4653A3D7-57CF-4435-833B-3BB48CB7B2B7.png';
-
-/* ================= DATA ================= */
 const RAR=[
  {id:'commun',name:'Commun',pts:1,color:'#aeb4c0',dup:1,wa:60,wb:0},
  {id:'peu',name:'Peu commun',pts:3,color:'#4cd68a',dup:2,wa:28,wb:45},
@@ -443,7 +447,6 @@ const RAR=[
  {id:'legendaire',name:'Légendaire',pts:100,color:'#ffc83d',dup:40,wa:.5,wb:5},
  {id:'mythique',name:'Mythique',pts:300,color:'#ff4fa3',dup:100,wa:.1,wb:1}
 ];
-
 const EL={
  feu:{n:'Feu',c1:'#ff6a2b',c2:'#ffd45e',dk:'#5a1206',bgA:'#ff9a52',bgB:'#4a0f0a',icon:'M12.5 2c.5 3.5 5.5 5.7 5.5 11a6 6 0 0 1-12 0c0-2.3 1.2-3.8 2.6-5 .1 1.8.8 2.8 1.9 3.2C9.7 8 10.8 4.6 12.5 2z'},
  eau:{n:'Eau',c1:'#2f9bff',c2:'#8ff0ff',dk:'#082a5c',bgA:'#4fd0ff',bgB:'#06204a',icon:'M12 2.5s6.5 6.6 6.5 11.3a6.5 6.5 0 0 1-13 0C5.5 9.1 12 2.5 12 2.5z'},
@@ -451,7 +454,6 @@ const EL={
  foudre:{n:'Foudre',c1:'#ffc400',c2:'#fff27a',dk:'#5a4200',bgA:'#ffe45c',bgB:'#2a2368',icon:'M13.5 2 5 13.5h5.5L9.5 22 19 10h-5.8z'},
  ombre:{n:'Ombre',c1:'#8a4dff',c2:'#e07bff',dk:'#1d0b45',bgA:'#9d5cff',bgB:'#10061f',icon:'M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z'}
 };
-
 const PACKS=[
  {id:'pyra',name:'Pyra',sub:'Rap FR',tag:'La nouvelle vague française.',el:'feu',g1:'#ff7a2e',g2:'#8e0f1c',g3:'#ffd45e'},
  {id:'abyssa',name:'Abyssa',sub:'Rap US',tag:'Le game américain.',el:'eau',g1:'#2fb7ff',g2:'#0b2a86',g3:'#8ff0ff'},
@@ -461,9 +463,8 @@ const PACKS=[
 ];
 const PK={};PACKS.forEach(p=>PK[p.id]=p);
 
-/* Données statiques pour éviter les bugs d'API. */
+// Data locale d'artistes
 const STATIC_ARTISTS = [
-  // FR
   { name: 'Jul', track: 'La Bandite', cover: 'https://e-cdns-images.dzcdn.net/images/cover/6433a97c1673d7c0f4023d96d1341834/500x500-000000-80-0-0.jpg' },
   { name: 'Ninho', track: 'Jefe', cover: 'https://e-cdns-images.dzcdn.net/images/cover/1f9949f00b2123667b69300da34a800f/500x500-000000-80-0-0.jpg' },
   { name: 'PLK', track: 'Pololo', cover: 'https://e-cdns-images.dzcdn.net/images/cover/c3a59e58cf76e842a89a53a6c74b5c43/500x500-000000-80-0-0.jpg' },
@@ -481,8 +482,6 @@ const STATIC_ARTISTS = [
   { name: 'Vald', track: 'Désaccordé', cover: 'https://e-cdns-images.dzcdn.net/images/cover/12a2cbca52e1e99b0cc88f1a3ec5e7b3/500x500-000000-80-0-0.jpg' },
   { name: 'Laylow', track: 'Poizon', cover: 'https://e-cdns-images.dzcdn.net/images/cover/5e1d8a0ef2e5a1eb1f1e74a697ce47b3/500x500-000000-80-0-0.jpg' },
   { name: 'Zola', track: 'Paper', cover: 'https://e-cdns-images.dzcdn.net/images/cover/320ce120ed8e0f3744b2a4275e31e2a1/500x500-000000-80-0-0.jpg' },
-  
-  // US
   { name: 'Drake', track: 'God\'s Plan', cover: 'https://e-cdns-images.dzcdn.net/images/cover/4b8bd25f6db5a45b1bb84e45d2b6ff1c/500x500-000000-80-0-0.jpg' },
   { name: 'Kendrick Lamar', track: 'HUMBLE.', cover: 'https://e-cdns-images.dzcdn.net/images/cover/bb8e928a3797cfbc8e002d3b40a30d9c/500x500-000000-80-0-0.jpg' },
   { name: 'Travis Scott', track: 'SICKO MODE', cover: 'https://e-cdns-images.dzcdn.net/images/cover/31f0b2e5b13cb58d6b2a9d1cfbf46120/500x500-000000-80-0-0.jpg' },
@@ -501,41 +500,45 @@ const STATIC_ARTISTS = [
 
 let ALL=[], CARD={};
 
-// Initialisation SYNCHRONE des cartes (évite le bug de chargement)
+// Initialisation des cartes
 (function generateCards(){
-  const tiers = [10, 8, 6, 4, 2, 1]; // Nombre de cartes par tier
-  const shuffled = [...STATIC_ARTISTS].sort(() => Math.random() - 0.5);
-  let idx = 0;
-  
-  tiers.forEach((count, tier) => {
-    for (let k = 0; k < count; k++) {
-      if (idx >= shuffled.length) idx = 0;
-      const artist = shuffled[idx++];
-      const c = {
-        id: 'card_' + artist.name.replace(/\s/g, '_') + '_' + tier,
-        pack: PACKS[Math.floor(Math.random() * PACKS.length)].id,
-        num: idx,
-        name: artist.name,
-        trackName: artist.track,
-        albumName: 'Single',
-        cover: artist.cover,
-        tier: tier,
-        el: 'ombre',
-        isNew: false
-      };
-      ALL.push(c);
-      CARD[c.id] = c;
-    }
-  });
+  try {
+    const tiers = [10, 8, 6, 4, 2, 1];
+    const shuffled = [...STATIC_ARTISTS].sort(() => Math.random() - 0.5);
+    let idx = 0;
+    
+    tiers.forEach((count, tier) => {
+      for (let k = 0; k < count; k++) {
+        if (idx >= shuffled.length) idx = 0;
+        const artist = shuffled[idx++];
+        const c = {
+          id: 'card_' + artist.name.replace(/\s/g, '_') + '_' + tier,
+          pack: PACKS[Math.floor(Math.random() * PACKS.length)].id,
+          num: idx,
+          name: artist.name,
+          trackName: artist.track,
+          albumName: 'Single',
+          cover: artist.cover,
+          tier: tier,
+          el: 'ombre',
+          isNew: false
+        };
+        ALL.push(c);
+        CARD[c.id] = c;
+      }
+    });
 
-  PACKS.forEach(p => {
-    p.total = ALL.filter(c => c.pack === p.id).length;
-    p.byTier = tiers.map((_, t) => ALL.filter(c => c.pack === p.id && c.tier === t));
-  });
+    PACKS.forEach(p => {
+      p.total = ALL.filter(c => c.pack === p.id).length;
+      p.byTier = tiers.map((_, t) => ALL.filter(c => c.pack === p.id && c.tier === t));
+    });
+  } catch(e) {
+    console.error("Erreur generateCards:", e);
+  }
 })();
 
 /* ================= STATE ================= */
-const KEY='aetheria_save_v4';
+const KEY='aetheria_save_v5';
 const dayKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
@@ -558,7 +561,6 @@ const levelOf=p=>Math.floor((1+Math.sqrt(1+p/6.25))/2);
 const needFor=L=>25*L*(L-1);
 const OPEN_COST=50,LVL_REWARD=20,GIFT=100;
 
-/* ================= QUÊTES ================= */
 const QUESTS=[
   {id:'open1',label:'Ouvrir 1 pack',target:1,reward:20,type:'open'},
   {id:'open3',label:'Ouvrir 3 packs',target:3,reward:50,type:'open'},
@@ -584,7 +586,6 @@ function updateQuest(type,amount=1){
   save();
 }
 
-/* ================= ÉVÉNEMENT ================= */
 const EVENT_DURATION=7*24*3600*1000;
 const EVENT_START=Date.now()-2*24*3600*1000;
 function eventRemaining(){
@@ -606,81 +607,79 @@ function rarIcon(t,sz=12,col){
 const star4=(x,y,s,f,o=1)=>`<path d="M${x},${y-s}Q${x},${y} ${x+s},${y}Q${x},${y} ${x},${y+s}Q${x},${y} ${x-s},${y}Q${x},${y} ${x},${y-s}Z" fill="${f}" opacity="${o}"/>`;
 
 function packSVG(p,o={}){
- const u=++UID;
- let top='M4,8',bot='';
- for(let k=0;k<32;k++){const x=4+k*6;top+=` L${x+3},0 L${x+6},8`}
- for(let k=0;k<32;k++){const x=196-k*6;bot+=` L${x-3},340 L${x-6},332`}
- const sil=`${top} Q203,170 196,332${bot} Q-3,170 4,8Z`;
- const E=EL[p.el];
- let s=`<svg viewBox="0 0 200 340" xmlns="http://www.w3.org/2000/svg"><defs>
- <linearGradient id="bg${u}" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="${p.g1}"/><stop offset="1" stop-color="${p.g2}"/></linearGradient>
- <radialGradient id="gl${u}" cx=".5" cy=".47" r=".6"><stop offset="0" stop-color="${p.g3}" stop-opacity=".8"/><stop offset="1" stop-color="${p.g3}" stop-opacity="0"/></radialGradient>
- <linearGradient id="sh${u}" gradientUnits="userSpaceOnUse" x1="-90" y1="-40" x2="-20" y2="50"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/><animateTransform attributeName="gradientTransform" type="translate" values="0 0;380 0;380 0" keyTimes="0;.55;1" dur="4s" repeatCount="indefinite"/></linearGradient>
- <pattern id="cr${u}" width="3" height="6" patternUnits="userSpaceOnUse"><rect width="1.3" height="6" fill="#fff" opacity=".34"/></pattern>
- <linearGradient id="ed${u}" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".4"/><stop offset=".08" stop-color="#fff" stop-opacity="0"/><stop offset=".9" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient>
- <linearGradient id="ig${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="${p.g3}"/></linearGradient>
- <clipPath id="cp${u}"><path d="${sil}"/></clipPath></defs>
- <g clip-path="url(#cp${u})">
- <rect width="200" height="340" fill="url(#bg${u})"/><rect width="200" height="340" fill="url(#gl${u})"/>
- <path d="M-20,120 L220,10 L220,50 L-20,170Z" fill="#fff" opacity=".07"/><path d="M-20,230 L220,130 L220,150 L-20,260Z" fill="#fff" opacity=".06"/><path d="M-20,300 L220,230 L220,270 L-20,340Z" fill="#000" opacity=".12"/>`;
- const r=mulberry32(hash(p.id+'pk'));
- for(let k=0;k<14;k++)s+=star4(10+r()*180,40+r()*270,2+r()*4,'#fff',.25+r()*.5);
- if(!o.back){
-  s+=`<g transform="translate(88 30) scale(.375)">${gemInner()}</g>
-  <text x="100" y="72" text-anchor="middle" font-size="9" font-weight="800" letter-spacing="5" fill="#fff" opacity=".9" font-family="Inter,system-ui,sans-serif">RAP CARDS</text>
-  <circle cx="100" cy="160" r="66" fill="rgba(0,0,0,.24)" stroke="rgba(255,255,255,.6)" stroke-width="1.5"/>
-  <circle cx="100" cy="160" r="56" fill="none" stroke="rgba(255,255,255,.28)" stroke-dasharray="2 5"/>
-  <g transform="translate(55 115) scale(3.75)"><path d="${E.icon}" fill="url(#ig${u})" stroke="rgba(0,0,0,.3)" stroke-width=".4"/></g>
-  <text x="100" y="264" text-anchor="middle" font-size="28" font-weight="900" fill="#fff" textLength="${Math.min(160,p.name.length*25)}" lengthAdjust="spacing" stroke="rgba(0,0,0,.25)" stroke-width="1" paint-order="stroke" font-family="Inter,system-ui,sans-serif" style="text-transform:uppercase">${p.name.toUpperCase()}</text>
-  <text x="100" y="288" text-anchor="middle" font-size="8" font-weight="800" letter-spacing="3" fill="#fff" opacity=".9" font-family="Inter,system-ui,sans-serif">BOOSTER · 5 CARTES</text>
-  <text x="100" y="302" text-anchor="middle" font-size="8.5" font-style="italic" fill="#fff" opacity=".75" font-family="Inter,system-ui,sans-serif">${p.sub}</text>`;
- }else{
-  s+=`<g transform="translate(68 138) scale(1.05)" opacity=".5">${gemInner()}</g>`;
+ try {
+   const u=++UID;
+   let top='M4,8',bot='';
+   for(let k=0;k<32;k++){const x=4+k*6;top+=` L${x+3},0 L${x+6},8`}
+   for(let k=0;k<32;k++){const x=196-k*6;bot+=` L${x-3},340 L${x-6},332`}
+   const sil=`${top} Q203,170 196,332${bot} Q-3,170 4,8Z`;
+   const E=EL[p.el] || EL.ombre;
+   let s=`<svg viewBox="0 0 200 340" xmlns="http://www.w3.org/2000/svg"><defs>
+   <linearGradient id="bg${u}" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="${p.g1}"/><stop offset="1" stop-color="${p.g2}"/></linearGradient>
+   <radialGradient id="gl${u}" cx=".5" cy=".47" r=".6"><stop offset="0" stop-color="${p.g3}" stop-opacity=".8"/><stop offset="1" stop-color="${p.g3}" stop-opacity="0"/></radialGradient>
+   <linearGradient id="sh${u}" gradientUnits="userSpaceOnUse" x1="-90" y1="-40" x2="-20" y2="50"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/><animateTransform attributeName="gradientTransform" type="translate" values="0 0;380 0;380 0" keyTimes="0;.55;1" dur="4s" repeatCount="indefinite"/></linearGradient>
+   <pattern id="cr${u}" width="3" height="6" patternUnits="userSpaceOnUse"><rect width="1.3" height="6" fill="#fff" opacity=".34"/></pattern>
+   <linearGradient id="ed${u}" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".4"/><stop offset=".08" stop-color="#fff" stop-opacity="0"/><stop offset=".9" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient>
+   <linearGradient id="ig${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="${p.g3}"/></linearGradient>
+   <clipPath id="cp${u}"><path d="${sil}"/></clipPath></defs>
+   <g clip-path="url(#cp${u})">
+   <rect width="200" height="340" fill="url(#bg${u})"/><rect width="200" height="340" fill="url(#gl${u})"/>
+   <path d="M-20,120 L220,10 L220,50 L-20,170Z" fill="#fff" opacity=".07"/><path d="M-20,230 L220,130 L220,150 L-20,260Z" fill="#fff" opacity=".06"/><path d="M-20,300 L220,230 L220,270 L-20,340Z" fill="#000" opacity=".12"/>`;
+   const r=mulberry32(hash(p.id+'pk'));
+   for(let k=0;k<14;k++)s+=star4(10+r()*180,40+r()*270,2+r()*4,'#fff',.25+r()*.5);
+   if(!o.back){
+    s+=`<g transform="translate(88 30) scale(.375)">${gemInner()}</g>
+    <text x="100" y="72" text-anchor="middle" font-size="9" font-weight="800" letter-spacing="5" fill="#fff" opacity=".9" font-family="Inter,system-ui,sans-serif">RAP CARDS</text>
+    <circle cx="100" cy="160" r="66" fill="rgba(0,0,0,.24)" stroke="rgba(255,255,255,.6)" stroke-width="1.5"/>
+    <circle cx="100" cy="160" r="56" fill="none" stroke="rgba(255,255,255,.28)" stroke-dasharray="2 5"/>
+    <g transform="translate(55 115) scale(3.75)"><path d="${E.icon}" fill="url(#ig${u})" stroke="rgba(0,0,0,.3)" stroke-width=".4"/></g>
+    <text x="100" y="264" text-anchor="middle" font-size="28" font-weight="900" fill="#fff" textLength="${Math.min(160,p.name.length*25)}" lengthAdjust="spacing" stroke="rgba(0,0,0,.25)" stroke-width="1" paint-order="stroke" font-family="Inter,system-ui,sans-serif" style="text-transform:uppercase">${p.name.toUpperCase()}</text>
+    <text x="100" y="288" text-anchor="middle" font-size="8" font-weight="800" letter-spacing="3" fill="#fff" opacity=".9" font-family="Inter,system-ui,sans-serif">BOOSTER · 5 CARTES</text>
+    <text x="100" y="302" text-anchor="middle" font-size="8.5" font-style="italic" fill="#fff" opacity=".75" font-family="Inter,system-ui,sans-serif">${p.sub}</text>`;
+   }else{
+    s+=`<g transform="translate(68 138) scale(1.05)" opacity=".5">${gemInner()}</g>`;
+   }
+   s+=`<rect width="200" height="24" fill="rgba(0,0,0,.2)"/><rect width="200" height="24" fill="url(#cr${u})"/><rect y="316" width="200" height="24" fill="rgba(0,0,0,.2)"/><rect y="316" width="200" height="24" fill="url(#cr${u})"/>
+   <rect y="23" width="200" height="1.5" fill="rgba(0,0,0,.4)"/><rect y="24.5" width="200" height="1" fill="rgba(255,255,255,.4)"/><rect y="315" width="200" height="1.5" fill="rgba(0,0,0,.4)"/>
+   <rect width="200" height="340" fill="url(#ed${u})"/><rect width="200" height="340" fill="url(#sh${u})"/></g>
+   <path d="${sil}" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.2"/></svg>`;
+   return s;
+ } catch(err) {
+   console.error("Erreur packSVG:", err);
+   return `<svg viewBox="0 0 200 340"><rect width="200" height="340" fill="#333"/></svg>`;
  }
- s+=`<rect width="200" height="24" fill="rgba(0,0,0,.2)"/><rect width="200" height="24" fill="url(#cr${u})"/><rect y="316" width="200" height="24" fill="rgba(0,0,0,.2)"/><rect y="316" width="200" height="24" fill="url(#cr${u})"/>
- <rect y="23" width="200" height="1.5" fill="rgba(0,0,0,.4)"/><rect y="24.5" width="200" height="1" fill="rgba(255,255,255,.4)"/><rect y="315" width="200" height="1.5" fill="rgba(0,0,0,.4)"/>
- <rect width="200" height="340" fill="url(#ed${u})"/><rect width="200" height="340" fill="url(#sh${u})"/></g>
- <path d="${sil}" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.2"/></svg>`;
- return s;
 }
 
-/* ================= CARTE ARTISTE (Cassette / Grunge) ================= */
+/* ================= CARTE ARTISTE ================= */
 function cardFront(c, extra=''){
-  const R = RAR[c.tier];
-  const cover = c.cover;
-  
-  return `<div class="face front ${extra}" style="--frame: linear-gradient(135deg, #222, #444, #111); border-radius: 8px;">
-    <div class="cf" style="background: #000; padding: 0; gap: 0; border-radius: 4px; position: relative; overflow: hidden;">
-      
-      <!-- Texture de fond grunge -->
-      <div style="position: absolute; inset: 0; opacity: 0.15; background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E'); pointer-events: none; z-index: 1;"></div>
-
-      <!-- En-tête : Nom de l'artiste -->
-      <div style="padding: 12px 10px 6px; position: relative; z-index: 2; background: linear-gradient(to bottom, rgba(0,0,0,0.9) 0%, transparent 100%);">
-        <div style="font-family: Impact, sans-serif; font-size: 22px; color: #fff; text-transform: uppercase; line-height: 1; letter-spacing: 1px; text-shadow: 2px 2px 0px #000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${c.name}</div>
+  try {
+    const R = RAR[c.tier];
+    const cover = c.cover;
+    return `<div class="face front ${extra}" style="--frame: linear-gradient(135deg, #222, #444, #111); border-radius: 8px;">
+      <div class="cf" style="background: #000; padding: 0; gap: 0; border-radius: 4px; position: relative; overflow: hidden;">
+        <div style="position: absolute; inset: 0; opacity: 0.15; background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E'); pointer-events: none; z-index: 1;"></div>
+        <div style="padding: 12px 10px 6px; position: relative; z-index: 2; background: linear-gradient(to bottom, rgba(0,0,0,0.9) 0%, transparent 100%);">
+          <div style="font-family: Impact, sans-serif; font-size: 22px; color: #fff; text-transform: uppercase; line-height: 1; letter-spacing: 1px; text-shadow: 2px 2px 0px #000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${c.name}</div>
+        </div>
+        <div style="flex: 1; margin: 4px 10px; position: relative; z-index: 2; border-radius: 4px; overflow: hidden; border: 2px solid rgba(255,255,255,0.2); box-shadow: inset 0 0 20px rgba(0,0,0,0.8);">
+          <img src="${cover}" alt="${c.trackName}" style="width: 100%; height: 100%; object-fit: cover; display: block; filter: contrast(1.2) saturate(0.8) sepia(0.2);" loading="lazy">
+          <div style="position: absolute; inset: 0; background: linear-gradient(45deg, rgba(255,255,255,0.1) 0%, transparent 40%, transparent 60%, rgba(0,0,0,0.6) 100%); pointer-events: none;"></div>
+          ${c.isNew ? '<div style="position: absolute; top: 4px; left: 4px; background: #ff0055; color: #fff; font-family: Impact, sans-serif; font-size: 10px; padding: 2px 6px; border-radius: 2px; transform: rotate(-5deg); box-shadow: 0 2px 4px rgba(0,0,0,0.5);">NEW</div>' : ''}
+        </div>
+        <div style="padding: 8px 10px; position: relative; z-index: 2; background: rgba(0,0,0,0.85); border-top: 1px solid rgba(255,255,255,0.1); border-bottom: 1px solid rgba(255,255,255,0.1);">
+          <div style="font-family: Impact, sans-serif; font-size: 18px; color: #fff; text-transform: uppercase; text-align: center; letter-spacing: 1px; text-shadow: 1px 1px 0px #000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${c.trackName}</div>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; position: relative; z-index: 2; background: #111;">
+          <div style="font-size: 10px; font-weight: 900; color: ${R.color}; text-transform: uppercase; letter-spacing: 1px; border: 1px solid ${R.color}; padding: 1px 4px; border-radius: 2px; opacity: 0.9;">${R.name}</div>
+          <div style="font-family: Impact, sans-serif; font-size: 16px; color: #fff;">${R.pts} PTS</div>
+        </div>
       </div>
-
-      <!-- Cover / Cassette -->
-      <div style="flex: 1; margin: 4px 10px; position: relative; z-index: 2; border-radius: 4px; overflow: hidden; border: 2px solid rgba(255,255,255,0.2); box-shadow: inset 0 0 20px rgba(0,0,0,0.8);">
-        <img src="${cover}" alt="${c.trackName}" style="width: 100%; height: 100%; object-fit: cover; display: block; filter: contrast(1.2) saturate(0.8) sepia(0.2);" loading="lazy">
-        <div style="position: absolute; inset: 0; background: linear-gradient(45deg, rgba(255,255,255,0.1) 0%, transparent 40%, transparent 60%, rgba(0,0,0,0.6) 100%); pointer-events: none;"></div>
-        ${c.isNew ? '<div style="position: absolute; top: 4px; left: 4px; background: #ff0055; color: #fff; font-family: Impact, sans-serif; font-size: 10px; padding: 2px 6px; border-radius: 2px; transform: rotate(-5deg); box-shadow: 0 2px 4px rgba(0,0,0,0.5);">NEW</div>' : ''}
-      </div>
-
-      <!-- Titre du son -->
-      <div style="padding: 8px 10px; position: relative; z-index: 2; background: rgba(0,0,0,0.85); border-top: 1px solid rgba(255,255,255,0.1); border-bottom: 1px solid rgba(255,255,255,0.1);">
-        <div style="font-family: Impact, sans-serif; font-size: 18px; color: #fff; text-transform: uppercase; text-align: center; letter-spacing: 1px; text-shadow: 1px 1px 0px #000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${c.trackName}</div>
-      </div>
-
-      <!-- Footer : Rareté et points -->
-      <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; position: relative; z-index: 2; background: #111;">
-        <div style="font-size: 10px; font-weight: 900; color: ${R.color}; text-transform: uppercase; letter-spacing: 1px; border: 1px solid ${R.color}; padding: 1px 4px; border-radius: 2px; opacity: 0.9;">${R.name}</div>
-        <div style="font-family: Impact, sans-serif; font-size: 16px; color: #fff;">${R.pts} PTS</div>
-      </div>
-
-    </div>
-    <div class="holo"></div>
-  </div>`;
+      <div class="holo"></div>
+    </div>`;
+  } catch(err) {
+    console.error("Erreur cardFront:", err);
+    return `<div class="face front" style="background:#333;"></div>`;
+  }
 }
 
 const CARD_BACK=`<div class="face back"><svg viewBox="0 0 250 350"><rect x="9" y="9" width="232" height="332" rx="17" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.5"/><rect x="17" y="17" width="216" height="316" rx="12" fill="none" stroke="rgba(110,160,255,.4)" stroke-width="1"/><circle cx="125" cy="170" r="78" fill="rgba(0,0,0,.28)" stroke="rgba(130,180,255,.55)" stroke-width="2"/><circle cx="125" cy="170" r="66" fill="none" stroke="rgba(255,255,255,.2)" stroke-dasharray="3 7"/><g transform="translate(61 106) scale(2)" style="filter:drop-shadow(0 0 10px rgba(80,170,255,.8))">${gemInner()}</g><text x="125" y="288" text-anchor="middle" font-size="14" font-weight="800" letter-spacing="9" fill="rgba(255,255,255,.7)" font-family="Inter,system-ui,sans-serif">RAP CARDS</text></svg></div>`;
@@ -774,12 +773,11 @@ function sheet(title,body,acts){
 }
 function closeSheet(){$('#sheet').classList.remove('on')}
 
-/* ================= Tilt (moins sensible) ================= */
+/* ================= Tilt ================= */
 function attachTilt(host,getTilt){
   host.addEventListener('pointermove',e=>{
     const t=getTilt();if(!t)return;
     const r=host.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
-    // Sensibilité réduite : 8° max
     t.style.setProperty('--rx',((.5-py)*8).toFixed(1)+'deg');
     t.style.setProperty('--ry',((px-.5)*10).toFixed(1)+'deg');
     t.style.setProperty('--mx',(px*100)+'%');
@@ -795,7 +793,8 @@ function attachTilt(host,getTilt){
 
 /* ================= viewer ================= */
 function showViewer(id){
- const c=CARD[id],R=RAR[c.tier],n=S.coll[id]||0;
+ const c=CARD[id];if(!c)return;
+ const R=RAR[c.tier],n=S.coll[id]||0;
  const v=$('#viewer');
  v.innerHTML=`<button class="vx">✕</button><div class="vcard cq"><div class="card"><div class="shk" style="transition:none"><div class="tilt">${cardFront(c)}</div></div></div></div>
  <div class="vinfo"><h3>${c.name}</h3><div class="vr" style="color:${R.color}">${rarIcon(c.tier,15)} ${R.name}</div><div class="vs">${c.trackName} · ${R.pts} points · Possédée ×${n}</div></div>`;
@@ -812,7 +811,14 @@ function setTab(t){
  tab=t;sfx.tab();
  $$('.view').forEach(v=>v.classList.toggle('active',v.id==='v-'+t));
  $$('#tabbar button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
- if(t==='coll')renderColl();if(t==='shop')renderShop();if(t==='me')renderMe();if(t==='packs')renderHome();
+ 
+ try {
+   if(t==='coll')renderColl();
+   if(t==='shop')renderShop();
+   if(t==='me')renderMe();
+   if(t==='packs')renderHome();
+ } catch(e) { console.error("Erreur setTab:", e); }
+ 
  $('#v-'+t).scrollTop=0;
 }
 $$('#tabbar button').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
@@ -832,15 +838,19 @@ setInterval(()=>{const e=$('#resetT');if(e)e.textContent=timeToReset();if(S.day!
 const ring=$('#ring'),N=PACKS.length,STEP=360/N,RR=250;
 let ang=0,target=null,angVel=0,dragging=false,lastX=0,moved=0,downItem=null,activeIdx=0,lastT=0;
 const items=[];
-PACKS.forEach((p,i)=>{
- const d=document.createElement('div');d.className='ritem';d.dataset.i=i;d.style.transform=`rotateY(${i*STEP}deg) translateZ(${RR}px)`;
- d.innerHTML=`<div class="rface"><div class="pkart">${packSVG(p)}</div><div class="shade"></div></div><div class="rface rback"><div class="pkart">${packSVG(p,{back:true})}</div><div class="shade"></div></div>`;
- ring.appendChild(d);items.push({el:d,shades:d.querySelectorAll('.shade')});
-});
-$('#rdots').innerHTML=PACKS.map(()=>'<i></i>').join('');
+
+try {
+ PACKS.forEach((p,i)=>{
+  const d=document.createElement('div');d.className='ritem';d.dataset.i=i;d.style.transform=`rotateY(${i*STEP}deg) translateZ(${RR}px)`;
+  d.innerHTML=`<div class="rface"><div class="pkart">${packSVG(p)}</div><div class="shade"></div></div><div class="rface rback"><div class="pkart">${packSVG(p,{back:true})}</div><div class="shade"></div></div>`;
+  if(ring) ring.appendChild(d);items.push({el:d,shades:d.querySelectorAll('.shade')});
+ });
+ $('#rdots').innerHTML=PACKS.map(()=>'<i></i>').join('');
+} catch(e) { console.error("Erreur carrousel:", e); }
+
 function tick(t){
  const dt=Math.min(50,(t-lastT)||16)/16;lastT=t;
- if(tab==='packs'&&!$('#stage').classList.contains('show')){
+ if(tab==='packs'&&$('#stage')&&!$('#stage').classList.contains('show')&&ring){
   if(!dragging){
    if(target!==null){
     const d=target-ang;
@@ -858,9 +868,14 @@ function tick(t){
  requestAnimationFrame(tick);
 }
 requestAnimationFrame(t=>{lastT=t;requestAnimationFrame(tick)});
+
 const rw=$('#ringWrap');
-rw.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;moved=0;angVel=0;target=null;downItem=e.target.closest('.ritem');rw.setPointerCapture(e.pointerId);A()});
-rw.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-lastX;lastX=e.clientX;ang+=dx*.42;angVel=dx*.42*.6;moved+=Math.abs(dx)});
+if(rw){
+ rw.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;moved=0;angVel=0;target=null;downItem=e.target.closest('.ritem');rw.setPointerCapture(e.pointerId);A()});
+ rw.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-lastX;lastX=e.clientX;ang+=dx*.42;angVel=dx*.42*.6;moved+=Math.abs(dx)});
+ rw.addEventListener('pointerup',endDrag);rw.addEventListener('pointercancel',endDrag);
+}
+
 function endDrag(){
  if(!dragging)return;dragging=false;
  if(moved<8){
@@ -870,18 +885,20 @@ function endDrag(){
   target=snapped;
  }
 }
-rw.addEventListener('pointerup',endDrag);rw.addEventListener('pointercancel',endDrag);
 document.addEventListener('keydown',e=>{if(tab!=='packs'||$('#stage').classList.contains('show'))return;if(e.key==='ArrowRight'){target=Math.round(-ang/STEP)*STEP-STEP;angVel=0}if(e.key==='ArrowLeft'){target=Math.round(-ang/STEP)*STEP+STEP;angVel=0}if(e.key==='Enter')startOpen(PACKS[activeIdx])});
 
 function packOwned(p){return ALL.filter(c=>c.pack===p.id&&S.coll[c.id]).length}
 function renderPinfo(){
- const p=PACKS[activeIdx],left=opensLeft(),E=EL[p.el];
- $('#ringGlow').style.setProperty('--pc',p.g1);
- $$('#rdots i').forEach((d,i)=>d.classList.toggle('on',i===activeIdx));
- $('#pinfo').innerHTML=`<div class="prow"><div class="picon">${packSVG(p)}</div><div class="ptxt"><div class="pn">${p.name}</div><div class="ps">${p.sub}</div></div><button class="get ${left>0?'':'dis'}" id="openBtn">OUVRIR</button></div>
- <p class="pd">${p.tag}</p>
- <div class="pstat"><div><small>Collection</small><b>${packOwned(p)}/${p.total}</b><span>cartes</span></div><div><small>Élément</small><b style="color:${E.c1}">${E.n}</b><span>dominant</span></div><div><small>Contenu</small><b>5</b><span>cartes / pack</span></div></div>`;
- $('#openBtn').onclick=()=>startOpen(p);
+ try {
+   const p=PACKS[activeIdx];if(!p)return;
+   const left=opensLeft(),E=EL[p.el]||EL.ombre;
+   $('#ringGlow').style.setProperty('--pc',p.g1);
+   $$('#rdots i').forEach((d,i)=>d.classList.toggle('on',i===activeIdx));
+   $('#pinfo').innerHTML=`<div class="prow"><div class="picon">${packSVG(p)}</div><div class="ptxt"><div class="pn">${p.name}</div><div class="ps">${p.sub}</div></div><button class="get ${left>0?'':'dis'}" id="openBtn">OUVRIR</button></div>
+   <p class="pd">${p.tag}</p>
+   <div class="pstat"><div><small>Collection</small><b>${packOwned(p)}/${p.total}</b><span>cartes</span></div><div><small>Élément</small><b style="color:${E.c1}">${E.n}</b><span>dominant</span></div><div><small>Contenu</small><b>5</b><span>cartes / pack</span></div></div>`;
+   $('#openBtn').onclick=()=>startOpen(p);
+ } catch(e) { console.error("Erreur renderPinfo:", e); }
 }
 function renderRates(){
  const tot=[0,0,0,0,0,0].map((_,i)=>(3*RAR[i].wa+2*RAR[i].wb)/5);
@@ -892,13 +909,15 @@ function renderHome(){renderTop();renderToday();renderPinfo();}
 /* ================= COLLECTION ================= */
 let colF={pack:'all',rar:-1};
 function renderColl(){
- renderTop();
- const owned=ALL.filter(c=>S.coll[c.id]).length;
- $('#collStat').textContent=owned+' / '+ALL.length;$('#collBar').style.width=(owned/ALL.length*100)+'%';
- $('#chipPack').innerHTML=`<button class="chip ${colF.pack==='all'?'on':''}" data-p="all">Tous</button>`+PACKS.map(p=>`<button class="chip ${colF.pack===p.id?'on':''}" data-p="${p.id}">${p.name}</button>`).join('');
- $('#chipRar').innerHTML=`<button class="chip ${colF.rar<0?'on':''}" data-r="-1">Toutes raretés</button>`+RAR.map((R,i)=>`<button class="chip ${colF.rar===i?'on':''}" data-r="${i}"><i style="background:${R.color}"></i>${R.name}</button>`).join('');
- const list=ALL.filter(c=>(colF.pack==='all'||c.pack===colF.pack)&&(colF.rar<0||c.tier===colF.rar));
- $('#grid').innerHTML=list.length?list.map(c=>S.coll[c.id]?`<button class="cell" data-id="${c.id}">${cardEl(c)}${S.coll[c.id]>1?`<span class="cnt">×${S.coll[c.id]}</span>`:''}</button>`:`<div class="cell"><div class="card cq"><div class="face ghost"><span>?</span><div class="gm">${rarIcon(c.tier,12,'#fff')}</div></div></div></div>`).join(''):'<div class="empty">Aucune carte ici.</div>';
+ try {
+   renderTop();
+   const owned=ALL.filter(c=>S.coll[c.id]).length;
+   $('#collStat').textContent=owned+' / '+ALL.length;$('#collBar').style.width=(owned/ALL.length*100||0)+'%';
+   $('#chipPack').innerHTML=`<button class="chip ${colF.pack==='all'?'on':''}" data-p="all">Tous</button>`+PACKS.map(p=>`<button class="chip ${colF.pack===p.id?'on':''}" data-p="${p.id}">${p.name}</button>`).join('');
+   $('#chipRar').innerHTML=`<button class="chip ${colF.rar<0?'on':''}" data-r="-1">Toutes raretés</button>`+RAR.map((R,i)=>`<button class="chip ${colF.rar===i?'on':''}" data-r="${i}"><i style="background:${R.color}"></i>${R.name}</button>`).join('');
+   const list=ALL.filter(c=>(colF.pack==='all'||c.pack===colF.pack)&&(colF.rar<0||c.tier===colF.rar));
+   $('#grid').innerHTML=list.length?list.map(c=>S.coll[c.id]?`<button class="cell" data-id="${c.id}">${cardEl(c)}${S.coll[c.id]>1?`<span class="cnt">×${S.coll[c.id]}</span>`:''}</button>`:`<div class="cell"><div class="card cq"><div class="face ghost"><span>?</span><div class="gm">${rarIcon(c.tier,12,'#fff')}</div></div></div></div>`).join(''):'<div class="empty">Aucune carte ici.</div>';
+ } catch(e) { console.error("Erreur renderColl:", e); }
 }
 $('#chipPack').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;colF.pack=b.dataset.p;sfx.tick();renderColl()};
 $('#chipRar').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;colF.rar=+b.dataset.r;sfx.tick();renderColl()};
@@ -907,87 +926,91 @@ $('#grid').onclick=e=>{const b=e.target.closest('.cell[data-id]');if(b)showViewe
 /* ================= SHOP ================= */
 const dupCount=()=>{let n=0,v=0;ALL.forEach(c=>{const k=S.coll[c.id]||0;if(k>1){n+=k-1;v+=(k-1)*RAR[c.tier].dup}});return{n,v}};
 function renderShop(){
- renderTop();
- const can=S.gift!==dayKey(),d=dupCount();
- const ev=eventRemaining();
- let questsHtml='';
- QUESTS.forEach(q=>{
-  const st=S.quests[q.id]||{progress:0,claimed:false};
-  const done=st.progress>=q.target;
-  questsHtml+=`<div class="row"><div class="sq" style="background:${done?'rgba(48,209,88,.2)':'rgba(255,255,255,.06)'}">
-   ${done?'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#30d158" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>':'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8e8e93" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>'}
-  </div><div class="rt"><b>${q.label}</b><span>${st.progress}/${q.target} · +${q.reward} ${gemSVG(14)}</span></div>
-  <button class="pill ${done&&!st.claimed?'':'dis'}" data-quest="${q.id}">${st.claimed?'Fait':done?'Réclamer':'En cours'}</button></div>`;
- });
- $('#shopBody').innerHTML=`
- <div class="hero"><div class="hg">${gemSVG(180)}</div><div class="hc">Cadeau quotidien</div><h2>+${GIFT} diamants offerts</h2><button class="get ${can?'':'dis'}" id="giftBtn">${can?'RÉCLAMER':'REVIENS DEMAIN'}</button></div>
- 
- <h2 class="sec">Quêtes journalières</h2>
- <div class="list">${questsHtml}</div>
- 
- ${ev.ms>0?`<h2 class="sec">Événement · Éclipse</h2>
- <div class="list" style="background:linear-gradient(145deg,rgba(191,90,242,.15),rgba(10,132,255,.1));border-color:rgba(191,90,242,.3)">
-  <div class="row"><div class="sq" style="background:linear-gradient(145deg,#bf5af2,#5e5ce6)"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 2l3 7 7 .6-5.3 4.7 1.7 7.2-6.4-4-6.4 4 1.7-7.2L2 9.6 9 9z"/></svg></div>
-   <div class="rt"><b>Points d'événement</b><span>Gagne des points en ouvrant des packs</span></div>
-   <div class="rr" style="color:#bf5af2;font-weight:800">${S.eventPoints} pts</div></div>
-  <div class="row"><div class="rt" style="text-align:center;width:100%"><b style="font-size:13px;color:var(--l2)">Se termine dans ${ev.d}j ${ev.h}h</b>
-   <div class="rb" style="margin-top:8px"><i style="width:${Math.min(100,S.eventPoints/300*100)}%;background:linear-gradient(90deg,#bf5af2,#5e5ce6)"></i></div>
-  </div></div>
-  <div class="row"><div class="rt"><b>Récompense ultime</b><span>300 pts · Carte Mythique garantie</span></div>
-   <button class="pill ${S.eventPoints>=300&&!S.eventClaimed?'':'dis'}" id="evClaim">${S.eventClaimed?'Fait':'Réclamer'}</button></div>
- </div>`:''}
- 
- <h2 class="sec">Services</h2>
- <div class="list">
-  <div class="row"><div class="sq" style="background:linear-gradient(145deg,#5ac8ff,#0a84ff)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M12 8v6M9 11h6"/></svg></div><div class="rt"><b>Ouverture supplémentaire</b><span>+1 ouverture pour aujourd'hui</span></div><button class="pill ${S.diamonds>=OPEN_COST?'':'dis'}" id="buyOpen">${gemSVG(16)} ${OPEN_COST}</button></div>
-  <div class="row"><div class="sq" style="background:linear-gradient(145deg,#30d158,#0a8f3a)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v6h6M20 20v-6h-6"/><path d="M20 10A8 8 0 0 0 6 6.5L4 10M4 14a8 8 0 0 0 14 3.5l2-3.5"/></svg></div><div class="rt"><b>Recycler les doublons</b><span>${d.n} doublon${d.n>1?'s':''} · garde 1 exemplaire</span></div><button class="pill ${d.n?'':'dis'}" id="recycle">${gemSVG(16)} +${d.v}</button></div>
- </div>
- <p class="fine">Les diamants sont une monnaie virtuelle du jeu. Aucun achat réel n'est proposé.</p>`;
- 
- $('#giftBtn').onclick=()=>{if(S.gift===dayKey())return;S.gift=dayKey();S.diamonds+=GIFT;save();sfx.coin();vib(20);toast(`${gemSVG(18)} +${GIFT} diamants !`);renderShop()};
- $('#buyOpen').onclick=()=>{if(S.diamonds<OPEN_COST)return toast('Pas assez de diamants');S.diamonds-=OPEN_COST;S.bonus++;save();sfx.coin();toast('+1 ouverture ajoutée');renderShop()};
- $('#recycle').onclick=()=>{const d=dupCount();if(!d.n)return;sheet('Recycler les doublons ?',`${d.n} carte${d.n>1?'s':''} en double seront échangées contre ${d.v} diamants. Un exemplaire de chaque carte est conservé.`,[{label:`Recycler · +${d.v} ${gemSVG(20)}`,fn:()=>{ALL.forEach(c=>{if((S.coll[c.id]||0)>1)S.coll[c.id]=1});S.diamonds+=d.v;save();sfx.coin();toast(`${gemSVG(18)} +${d.v} diamants`);renderShop()}},{label:'Annuler',cls:'sbtn g'}])};
- 
- $$('[data-quest]').forEach(b=>b.onclick=()=>{
-  const q=QUESTS.find(x=>x.id===b.dataset.quest);
-  const st=S.quests[q.id];
-  if(st&&st.progress>=q.target&&!st.claimed){
-   st.claimed=true;S.diamonds+=q.reward;save();sfx.coin();toast(`✅ Quête terminée ! +${q.reward} diamants`);renderShop();
-  }
- });
- 
- if($('#evClaim'))$('#evClaim').onclick=()=>{
-  if(S.eventPoints>=300&&!S.eventClaimed){
-   S.eventClaimed=true;S.diamonds+=200;
-   const myth=ALL.filter(c=>c.tier===5);
-   if(myth.length){
-     const lucky=myth[Math.floor(Math.random()*myth.length)];
-     S.coll[lucky.id]=(S.coll[lucky.id]||0)+1;
-   }
-   save();sfx.coin();toast('🏆 Récompense d\'événement réclamée !');renderShop();
-  }
- };
+ try {
+   renderTop();
+   const can=S.gift!==dayKey(),d=dupCount();
+   const ev=eventRemaining();
+   let questsHtml='';
+   QUESTS.forEach(q=>{
+    const st=S.quests[q.id]||{progress:0,claimed:false};
+    const done=st.progress>=q.target;
+    questsHtml+=`<div class="row"><div class="sq" style="background:${done?'rgba(48,209,88,.2)':'rgba(255,255,255,.06)'}">
+     ${done?'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#30d158" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>':'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8e8e93" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>'}
+    </div><div class="rt"><b>${q.label}</b><span>${st.progress}/${q.target} · +${q.reward} ${gemSVG(14)}</span></div>
+    <button class="pill ${done&&!st.claimed?'':'dis'}" data-quest="${q.id}">${st.claimed?'Fait':done?'Réclamer':'En cours'}</button></div>`;
+   });
+   $('#shopBody').innerHTML=`
+   <div class="hero"><div class="hg">${gemSVG(180)}</div><div class="hc">Cadeau quotidien</div><h2>+${GIFT} diamants offerts</h2><button class="get ${can?'':'dis'}" id="giftBtn">${can?'RÉCLAMER':'REVIENS DEMAIN'}</button></div>
+   
+   <h2 class="sec">Quêtes journalières</h2>
+   <div class="list">${questsHtml}</div>
+   
+   ${ev.ms>0?`<h2 class="sec">Événement · Éclipse</h2>
+   <div class="list" style="background:linear-gradient(145deg,rgba(191,90,242,.15),rgba(10,132,255,.1));border-color:rgba(191,90,242,.3)">
+    <div class="row"><div class="sq" style="background:linear-gradient(145deg,#bf5af2,#5e5ce6)"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 2l3 7 7 .6-5.3 4.7 1.7 7.2-6.4-4-6.4 4 1.7-7.2L2 9.6 9 9z"/></svg></div>
+     <div class="rt"><b>Points d'événement</b><span>Gagne des points en ouvrant des packs</span></div>
+     <div class="rr" style="color:#bf5af2;font-weight:800">${S.eventPoints} pts</div></div>
+    <div class="row"><div class="rt" style="text-align:center;width:100%"><b style="font-size:13px;color:var(--l2)">Se termine dans ${ev.d}j ${ev.h}h</b>
+     <div class="rb" style="margin-top:8px"><i style="width:${Math.min(100,S.eventPoints/300*100)}%;background:linear-gradient(90deg,#bf5af2,#5e5ce6)"></i></div>
+    </div></div>
+    <div class="row"><div class="rt"><b>Récompense ultime</b><span>300 pts · Carte Mythique garantie</span></div>
+     <button class="pill ${S.eventPoints>=300&&!S.eventClaimed?'':'dis'}" id="evClaim">${S.eventClaimed?'Fait':'Réclamer'}</button></div>
+   </div>`:''}
+   
+   <h2 class="sec">Services</h2>
+   <div class="list">
+    <div class="row"><div class="sq" style="background:linear-gradient(145deg,#5ac8ff,#0a84ff)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M12 8v6M9 11h6"/></svg></div><div class="rt"><b>Ouverture supplémentaire</b><span>+1 ouverture pour aujourd'hui</span></div><button class="pill ${S.diamonds>=OPEN_COST?'':'dis'}" id="buyOpen">${gemSVG(16)} ${OPEN_COST}</button></div>
+    <div class="row"><div class="sq" style="background:linear-gradient(145deg,#30d158,#0a8f3a)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v6h6M20 20v-6h-6"/><path d="M20 10A8 8 0 0 0 6 6.5L4 10M4 14a8 8 0 0 0 14 3.5l2-3.5"/></svg></div><div class="rt"><b>Recycler les doublons</b><span>${d.n} doublon${d.n>1?'s':''} · garde 1 exemplaire</span></div><button class="pill ${d.n?'':'dis'}" id="recycle">${gemSVG(16)} +${d.v}</button></div>
+   </div>
+   <p class="fine">Les diamants sont une monnaie virtuelle du jeu. Aucun achat réel n'est proposé.</p>`;
+   
+   $('#giftBtn').onclick=()=>{if(S.gift===dayKey())return;S.gift=dayKey();S.diamonds+=GIFT;save();sfx.coin();vib(20);toast(`${gemSVG(18)} +${GIFT} diamants !`);renderShop()};
+   $('#buyOpen').onclick=()=>{if(S.diamonds<OPEN_COST)return toast('Pas assez de diamants');S.diamonds-=OPEN_COST;S.bonus++;save();sfx.coin();toast('+1 ouverture ajoutée');renderShop()};
+   $('#recycle').onclick=()=>{const d=dupCount();if(!d.n)return;sheet('Recycler les doublons ?',`${d.n} carte${d.n>1?'s':''} en double seront échangées contre ${d.v} diamants. Un exemplaire de chaque carte est conservé.`,[{label:`Recycler · +${d.v} ${gemSVG(20)}`,fn:()=>{ALL.forEach(c=>{if((S.coll[c.id]||0)>1)S.coll[c.id]=1});S.diamonds+=d.v;save();sfx.coin();toast(`${gemSVG(18)} +${d.v} diamants`);renderShop()}},{label:'Annuler',cls:'sbtn g'}])};
+   
+   $$('[data-quest]').forEach(b=>b.onclick=()=>{
+    const q=QUESTS.find(x=>x.id===b.dataset.quest);
+    const st=S.quests[q.id];
+    if(st&&st.progress>=q.target&&!st.claimed){
+     st.claimed=true;S.diamonds+=q.reward;save();sfx.coin();toast(`✅ Quête terminée ! +${q.reward} diamants`);renderShop();
+    }
+   });
+   
+   if($('#evClaim'))$('#evClaim').onclick=()=>{
+    if(S.eventPoints>=300&&!S.eventClaimed){
+     S.eventClaimed=true;S.diamonds+=200;
+     const myth=ALL.filter(c=>c.tier===5);
+     if(myth.length){
+       const lucky=myth[Math.floor(Math.random()*myth.length)];
+       S.coll[lucky.id]=(S.coll[lucky.id]||0)+1;
+     }
+     save();sfx.coin();toast('🏆 Récompense d\'événement réclamée !');renderShop();
+    }
+   };
+ } catch(e) { console.error("Erreur renderShop:", e); }
 }
 
 /* ================= PROFILE ================= */
 function renderMe(){
- renderTop();
- const L=levelOf(S.points),lo=needFor(L),hi=needFor(L+1),owned=ALL.filter(c=>S.coll[c.id]).length,d=dupCount();
- const byT=RAR.map((R,i)=>({R,own:ALL.filter(c=>c.tier===i&&S.coll[c.id]).length,tot:ALL.filter(c=>c.tier===i).length}));
- $('#meBody').innerHTML=`<div class="me"><div class="avatar"><img src="${LOGO_URL}" alt="Avatar"></div><h2>Dresseur</h2><div class="lvl">Niveau ${L} · ${S.points.toLocaleString('fr-FR')} points</div><div class="bar"><i style="width:${(S.points-lo)/(hi-lo)*100}%"></i></div><div class="lvl" style="font-size:12px;margin-top:6px">${hi-S.points} pts avant le niveau ${L+1}</div></div>
- <div class="stats"><div class="stat"><small>Cartes uniques</small><b>${owned}</b></div><div class="stat"><small>Packs ouverts</small><b>${S.packs}</b></div><div class="stat"><small>Points</small><b>${S.points.toLocaleString('fr-FR')}</b></div><div class="stat"><small>Doublons</small><b>${d.n}</b></div></div>
- <h2 class="sec">Par rareté</h2>
- <div class="list">${byT.map(({R,own,tot},i)=>`<div class="row" style="flex-direction:column;align-items:stretch;gap:0"><div style="display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px"><span style="display:flex;gap:1px">${rarIcon(i,13)}</span>${R.name}<span style="margin-left:auto;color:var(--l2);font-size:14px;font-weight:500">${own}/${tot}</span></div><div class="rb"><i style="width:${own/tot*100}%;background:${R.color}"></i></div></div>`).join('')}</div>
- <h2 class="sec">Réglages</h2>
- <div class="list">
-  <div class="row"><div class="rt"><b>Effets sonores</b><span>Sons et vibrations</span></div><button class="sw ${S.sound?'on':''}" id="swSound"></button></div>
-  <div class="row"><div class="rt"><b>Musique ambiante</b><span>Ambiance procédurale</span></div><button class="sw ${S.music?'on':''}" id="swMusic"></button></div>
-  <div class="row" id="rst" style="cursor:pointer"><div class="rt"><b style="color:#ff453a">Réinitialiser la progression</b></div></div>
- </div>
- <p class="fine">RAP CARDS — un jeu de cartes de poche. Ta progression est sauvegardée sur cet appareil.</p>`;
- $('#swSound').onclick=e=>{S.sound=!S.sound;save();e.currentTarget.classList.toggle('on',S.sound);if(S.sound)sfx.pop()};
- $('#swMusic').onclick=e=>{S.music=!S.music;save();e.currentTarget.classList.toggle('on',S.music);if(S.music){startMusic();sfx.pop()}else{stopMusic()}};
- $('#rst').onclick=()=>sheet('Tout réinitialiser ?','Ta collection, tes diamants et tes points seront définitivement effacés.',[{label:'Réinitialiser',cls:'sbtn r',fn:()=>{localStorage.removeItem(KEY);location.reload()}},{label:'Annuler',cls:'sbtn g'}]);
+ try {
+   renderTop();
+   const L=levelOf(S.points),lo=needFor(L),hi=needFor(L+1),owned=ALL.filter(c=>S.coll[c.id]).length,d=dupCount();
+   const byT=RAR.map((R,i)=>({R,own:ALL.filter(c=>c.tier===i&&S.coll[c.id]).length,tot:ALL.filter(c=>c.tier===i).length}));
+   $('#meBody').innerHTML=`<div class="me"><div class="avatar"><img src="${LOGO_URL}" alt="Avatar"></div><h2>Dresseur</h2><div class="lvl">Niveau ${L} · ${S.points.toLocaleString('fr-FR')} points</div><div class="bar"><i style="width:${(S.points-lo)/(hi-lo)*100}%"></i></div><div class="lvl" style="font-size:12px;margin-top:6px">${hi-S.points} pts avant le niveau ${L+1}</div></div>
+   <div class="stats"><div class="stat"><small>Cartes uniques</small><b>${owned}</b></div><div class="stat"><small>Packs ouverts</small><b>${S.packs}</b></div><div class="stat"><small>Points</small><b>${S.points.toLocaleString('fr-FR')}</b></div><div class="stat"><small>Doublons</small><b>${d.n}</b></div></div>
+   <h2 class="sec">Par rareté</h2>
+   <div class="list">${byT.map(({R,own,tot},i)=>`<div class="row" style="flex-direction:column;align-items:stretch;gap:0"><div style="display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px"><span style="display:flex;gap:1px">${rarIcon(i,13)}</span>${R.name}<span style="margin-left:auto;color:var(--l2);font-size:14px;font-weight:500">${own}/${tot}</span></div><div class="rb"><i style="width:${(own/tot*100)||0}%;background:${R.color}"></i></div></div>`).join('')}</div>
+   <h2 class="sec">Réglages</h2>
+   <div class="list">
+    <div class="row"><div class="rt"><b>Effets sonores</b><span>Sons et vibrations</span></div><button class="sw ${S.sound?'on':''}" id="swSound"></button></div>
+    <div class="row"><div class="rt"><b>Musique ambiante</b><span>Ambiance procédurale</span></div><button class="sw ${S.music?'on':''}" id="swMusic"></button></div>
+    <div class="row" id="rst" style="cursor:pointer"><div class="rt"><b style="color:#ff453a">Réinitialiser la progression</b></div></div>
+   </div>
+   <p class="fine">RAP CARDS — un jeu de cartes de poche. Ta progression est sauvegardée sur cet appareil.</p>`;
+   $('#swSound').onclick=e=>{S.sound=!S.sound;save();e.currentTarget.classList.toggle('on',S.sound);if(S.sound)sfx.pop()};
+   $('#swMusic').onclick=e=>{S.music=!S.music;save();e.currentTarget.classList.toggle('on',S.music);if(S.music){startMusic();sfx.pop()}else{stopMusic()}};
+   $('#rst').onclick=()=>sheet('Tout réinitialiser ?','Ta collection, tes diamants et tes points seront définitivement effacés.',[{label:'Réinitialiser',cls:'sbtn r',fn:()=>{localStorage.removeItem(KEY);location.reload()}},{label:'Annuler',cls:'sbtn g'}]);
+ } catch(e) { console.error("Erreur renderMe:", e); }
 }
 
 /* ================= FX engine ================= */
