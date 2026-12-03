@@ -351,7 +351,10 @@ h1{font-size:36px;font-weight:800;letter-spacing:-.025em;line-height:1.05;margin
 <main>
   <section id="v-packs" class="view active">
     <header class="hdr">
-      <div><div class="logo-header"><img src="./4653A3D7-57CF-4435-833B-3BB48CB7B2B7.png" alt="Logo"></div><h1>Packs</h1></div>
+      <div>
+        <div class="logo-header"><img src="./4653A3D7-57CF-4435-833B-3BB48CB7B2B7.png" alt="Logo"></div>
+        <h1>Packs</h1>
+      </div>
       <button class="dpill" data-go="shop"><span class="gemi"></span><span class="dc">0</span><i>+</i></button>
     </header>
     <div class="today" id="today"></div>
@@ -463,7 +466,6 @@ const PACKS=[
 ];
 const PK={};PACKS.forEach(p=>PK[p.id]=p);
 
-// Data locale d'artistes
 const STATIC_ARTISTS = [
   { name: 'Jul', track: 'La Bandite', cover: 'https://e-cdns-images.dzcdn.net/images/cover/6433a97c1673d7c0f4023d96d1341834/500x500-000000-80-0-0.jpg' },
   { name: 'Ninho', track: 'Jefe', cover: 'https://e-cdns-images.dzcdn.net/images/cover/1f9949f00b2123667b69300da34a800f/500x500-000000-80-0-0.jpg' },
@@ -538,7 +540,7 @@ let ALL=[], CARD={};
 })();
 
 /* ================= STATE ================= */
-const KEY='aetheria_save_v5';
+const KEY='aetheria_save_v6';
 const dayKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
@@ -827,7 +829,9 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g
 function renderTop(){$$('.dc').forEach(e=>e.textContent=S.diamonds.toLocaleString('fr-FR'));$$('.gemi').forEach(e=>e.innerHTML=gemSVG(20))}
 
 /* ================= HOME ================= */
-$('#dateCap').textContent=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}).toUpperCase();
+const dcap = $('#dateCap');
+if(dcap) dcap.textContent=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}).toUpperCase();
+
 function timeToReset(){const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1);const s=Math.floor((m-n)/1000);return [Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(x=>String(x).padStart(2,'0')).join(':')}
 function renderToday(){
  const left=opensLeft(),tot=DAILY+S.bonus;
@@ -845,7 +849,8 @@ try {
   d.innerHTML=`<div class="rface"><div class="pkart">${packSVG(p)}</div><div class="shade"></div></div><div class="rface rback"><div class="pkart">${packSVG(p,{back:true})}</div><div class="shade"></div></div>`;
   if(ring) ring.appendChild(d);items.push({el:d,shades:d.querySelectorAll('.shade')});
  });
- $('#rdots').innerHTML=PACKS.map(()=>'<i></i>').join('');
+ const rdots = $('#rdots');
+ if(rdots) rdots.innerHTML=PACKS.map(()=>'<i></i>').join('');
 } catch(e) { console.error("Erreur carrousel:", e); }
 
 function tick(t){
@@ -885,7 +890,7 @@ function endDrag(){
   target=snapped;
  }
 }
-document.addEventListener('keydown',e=>{if(tab!=='packs'||$('#stage').classList.contains('show'))return;if(e.key==='ArrowRight'){target=Math.round(-ang/STEP)*STEP-STEP;angVel=0}if(e.key==='ArrowLeft'){target=Math.round(-ang/STEP)*STEP+STEP;angVel=0}if(e.key==='Enter')startOpen(PACKS[activeIdx])});
+document.addEventListener('keydown',e=>{if(tab!=='packs'||!$('#stage')||$('#stage').classList.contains('show'))return;if(e.key==='ArrowRight'){target=Math.round(-ang/STEP)*STEP-STEP;angVel=0}if(e.key==='ArrowLeft'){target=Math.round(-ang/STEP)*STEP+STEP;angVel=0}if(e.key==='Enter')startOpen(PACKS[activeIdx])});
 
 function packOwned(p){return ALL.filter(c=>c.pack===p.id&&S.coll[c.id]).length}
 function renderPinfo(){
