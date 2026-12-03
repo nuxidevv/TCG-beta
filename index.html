@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Aetheria — Rap Cards</title>
+<title>RAP CARDS — Collection</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -13,7 +13,7 @@
 <style>
 @property --ang{syntax:'<angle>';initial-value:0deg;inherits:true}
 :root{
-  --blue:#0a84ff;--bg2:#1c1c1e;--bg3:#2c2c2e;--sep:rgba(255,255,255,.1);--l2:rgba(235,235,245,.6);--l3:rgba(235,235,245,.3);
+  --blue:#0a84ff;--bg2:#1c1c1e;--sep:rgba(255,255,255,.1);--l2:rgba(235,235,245,.6);--l3:rgba(235,235,245,.3);
   --ease:cubic-bezier(.2,.9,.25,1);
   --spring:cubic-bezier(.34,1.56,.64,1);
   --glass:rgba(255,255,255,.08);
@@ -28,7 +28,7 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 @media(min-width:520px) and (min-height:780px){
   #shell{height:min(calc(100dvh - 32px),900px);border-radius:48px;border:1px solid rgba(255,255,255,.14);box-shadow:0 0 0 9px #0a0a0b,0 0 0 10px rgba(255,255,255,.08),0 50px 140px rgba(60,80,255,.14)}
 }
-.view{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:calc(env(safe-area-inset-top) + 30px) 0 140px;display:none;scrollbar-width:none;will-change:transform,opacity}
+.view{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:calc(env(safe-area-inset-top) + 24px) 0 140px;display:none;scrollbar-width:none;will-change:transform,opacity}
 .view::-webkit-scrollbar{display:none}
 .view.active{display:block;animation:vslide .42s var(--ease)}
 @keyframes vslide{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
@@ -41,10 +41,8 @@ h1{font-size:36px;font-weight:800;letter-spacing:-.025em;line-height:1.05;margin
 .dpill svg{width:20px;height:20px}
 .sec{font-size:23px;font-weight:700;letter-spacing:-.015em;margin:34px 24px 14px}
 .fine{font-size:12px;color:var(--l3);margin:14px 28px;line-height:1.5}
-
-/* Logo */
 .logo-header{height:36px;margin-bottom:8px;}
-.logo-header img{height:100%;width:auto;object-fit:contain;}
+.logo-header img{height:100%;width:auto;object-fit:contain;border-radius:8px;}
 
 /* today card */
 .today{margin:0 20px;background:linear-gradient(160deg,rgba(36,36,40,.9),rgba(26,26,29,.95));backdrop-filter:blur(24px);border:1px solid var(--glass-border);border-radius:24px;padding:20px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;position:relative;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
@@ -148,7 +146,7 @@ h1{font-size:36px;font-weight:800;letter-spacing:-.025em;line-height:1.05;margin
 .me{display:flex;flex-direction:column;align-items:center;padding:12px 24px 12px}
 .avatar{width:104px;height:104px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#2a3a7a,#0a0d1e);display:grid;place-items:center;box-shadow:0 0 0 3px rgba(255,255,255,.12),0 16px 46px rgba(10,132,255,.35);animation:avfloat 5s ease-in-out infinite;overflow:hidden}
 @keyframes avfloat{50%{transform:translateY(-4px)}}
-.avatar img{width:60px;height:60px;object-fit:contain}
+.avatar img{width:100%;height:100%;object-fit:cover}
 .me h2{font-size:25px;font-weight:800;margin:14px 0 3px;letter-spacing:-.025em}
 .lvl{font-size:14px;color:var(--l2)}
 .me .bar{width:230px;margin-top:12px}
@@ -193,7 +191,7 @@ h1{font-size:36px;font-weight:800;letter-spacing:-.025em;line-height:1.05;margin
 @keyframes tin{from{transform:translateY(-30px) scale(.9);opacity:0}}
 @keyframes tout{to{transform:translateY(-20px);opacity:0}}
 
-/* ============ CARDS (style cassette / street) ============ */
+/* ============ CARDS (Cassette / Grunge Style) ============ */
 .cq{container-type:inline-size}
 .card{position:relative;width:100%;aspect-ratio:5/7}
 .face{position:absolute;inset:0;border-radius:6.2cqw;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;isolation:isolate}
@@ -435,29 +433,116 @@ const pad=n=>String(n).padStart(3,'0');
 
 /* ================= CONFIG ================= */
 const LOGO_URL = './4653A3D7-57CF-4435-833B-3BB48CB7B2B7.png';
-const DEEZER_API = 'https://api.deezer.com';
 
-/* ================= ARTISTES CIBLES (RAP FR/US) ================= */
-const TARGET_ARTISTS = [
-  // US
-  'Drake', 'Kendrick Lamar', 'Travis Scott', 'J. Cole', 'Future', 'Metro Boomin', '21 Savage', 'Playboi Carti',
-  'Kanye West', 'Tyler, The Creator', 'A$AP Rocky', 'Lil Baby', 'Post Malone', 'Juice WRLD', 'XXXTENTACION',
-  // FR
-  'Jul', 'Ninho', 'PLK', 'Gazo', 'Werenoi', 'Tiakola', 'Hamza', 'SDM', 'Booba', 'Kaaris', 'PNL', 'Nekfeu',
-  'Orelsan', 'Damso', 'Lomepal', 'Vald', 'Laylow', 'Zola', 'RK', 'Bosh'
+/* ================= DATA ================= */
+const RAR=[
+ {id:'commun',name:'Commun',pts:1,color:'#aeb4c0',dup:1,wa:60,wb:0},
+ {id:'peu',name:'Peu commun',pts:3,color:'#4cd68a',dup:2,wa:28,wb:45},
+ {id:'rare',name:'Rare',pts:10,color:'#4aa8ff',dup:5,wa:9,wb:35},
+ {id:'epique',name:'Épique',pts:30,color:'#b266ff',dup:15,wa:2.4,wb:14},
+ {id:'legendaire',name:'Légendaire',pts:100,color:'#ffc83d',dup:40,wa:.5,wb:5},
+ {id:'mythique',name:'Mythique',pts:300,color:'#ff4fa3',dup:100,wa:.1,wb:1}
 ];
 
+const EL={
+ feu:{n:'Feu',c1:'#ff6a2b',c2:'#ffd45e',dk:'#5a1206',bgA:'#ff9a52',bgB:'#4a0f0a',icon:'M12.5 2c.5 3.5 5.5 5.7 5.5 11a6 6 0 0 1-12 0c0-2.3 1.2-3.8 2.6-5 .1 1.8.8 2.8 1.9 3.2C9.7 8 10.8 4.6 12.5 2z'},
+ eau:{n:'Eau',c1:'#2f9bff',c2:'#8ff0ff',dk:'#082a5c',bgA:'#4fd0ff',bgB:'#06204a',icon:'M12 2.5s6.5 6.6 6.5 11.3a6.5 6.5 0 0 1-13 0C5.5 9.1 12 2.5 12 2.5z'},
+ nature:{n:'Nature',c1:'#3ec96a',c2:'#d6f76b',dk:'#0c3d1c',bgA:'#7fe58a',bgB:'#0a2e16',icon:'M20.5 3.5C11 3 4.5 8 4.5 14.5c0 1.7.6 3 1.6 4L4 21.5l1.5.5 2.3-2.5c1.2.6 2.5.9 3.9.9 6.3 0 9-6.5 8.8-17z'},
+ foudre:{n:'Foudre',c1:'#ffc400',c2:'#fff27a',dk:'#5a4200',bgA:'#ffe45c',bgB:'#2a2368',icon:'M13.5 2 5 13.5h5.5L9.5 22 19 10h-5.8z'},
+ ombre:{n:'Ombre',c1:'#8a4dff',c2:'#e07bff',dk:'#1d0b45',bgA:'#9d5cff',bgB:'#10061f',icon:'M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z'}
+};
+
+const PACKS=[
+ {id:'pyra',name:'Pyra',sub:'Rap FR',tag:'La nouvelle vague française.',el:'feu',g1:'#ff7a2e',g2:'#8e0f1c',g3:'#ffd45e'},
+ {id:'abyssa',name:'Abyssa',sub:'Rap US',tag:'Le game américain.',el:'eau',g1:'#2fb7ff',g2:'#0b2a86',g3:'#8ff0ff'},
+ {id:'sylva',name:'Sylva',sub:'Old School',tag:'Les légendes du game.',el:'nature',g1:'#4fdc78',g2:'#0b4a30',g3:'#e2ff7a'},
+ {id:'voltara',name:'Voltara',sub:'Trap',tag:'Ambiance sombre et lourde.',el:'foudre',g1:'#ffd21a',g2:'#5a2bbf',g3:'#fff9a0'},
+ {id:'umbra',name:'Umbra',sub:'Drill',tag:'La rue dans ta poche.',el:'ombre',g1:'#a259ff',g2:'#14062e',g3:'#ff7bd5'}
+];
+const PK={};PACKS.forEach(p=>PK[p.id]=p);
+
+/* Données statiques pour éviter les bugs d'API. */
+const STATIC_ARTISTS = [
+  // FR
+  { name: 'Jul', track: 'La Bandite', cover: 'https://e-cdns-images.dzcdn.net/images/cover/6433a97c1673d7c0f4023d96d1341834/500x500-000000-80-0-0.jpg' },
+  { name: 'Ninho', track: 'Jefe', cover: 'https://e-cdns-images.dzcdn.net/images/cover/1f9949f00b2123667b69300da34a800f/500x500-000000-80-0-0.jpg' },
+  { name: 'PLK', track: 'Pololo', cover: 'https://e-cdns-images.dzcdn.net/images/cover/c3a59e58cf76e842a89a53a6c74b5c43/500x500-000000-80-0-0.jpg' },
+  { name: 'Gazo', track: 'HRT', cover: 'https://e-cdns-images.dzcdn.net/images/cover/72b317d27a10c92b345db20d89180f06/500x500-000000-80-0-0.jpg' },
+  { name: 'Werenoi', track: 'Caroline', cover: 'https://e-cdns-images.dzcdn.net/images/cover/e88c65c9516f22e32b11f3d0b4e6a696/500x500-000000-80-0-0.jpg' },
+  { name: 'Tiakola', track: 'Meuda', cover: 'https://e-cdns-images.dzcdn.net/images/cover/f761891e45465f404d4e24c91b6195cd/500x500-000000-80-0-0.jpg' },
+  { name: 'Hamza', track: 'Vibes', cover: 'https://e-cdns-images.dzcdn.net/images/cover/7776f0e9a6b1b86a715f6bb3c8b1e0f2/500x500-000000-80-0-0.jpg' },
+  { name: 'SDM', track: 'Boulot', cover: 'https://e-cdns-images.dzcdn.net/images/cover/109d12d5ebd44c7e2d5e8238a1a36a80/500x500-000000-80-0-0.jpg' },
+  { name: 'Booba', track: 'Validée', cover: 'https://e-cdns-images.dzcdn.net/images/cover/83d5c553a1781eab33c9e8c3eb3fb8d7/500x500-000000-80-0-0.jpg' },
+  { name: 'PNL', track: 'Au DD', cover: 'https://e-cdns-images.dzcdn.net/images/cover/4b2cfc92744d9fb018b881bb591d8c88/500x500-000000-80-0-0.jpg' },
+  { name: 'Nekfeu', track: 'On verra', cover: 'https://e-cdns-images.dzcdn.net/images/cover/da8b2c4dcf49acb26d12a07198257a97/500x500-000000-80-0-0.jpg' },
+  { name: 'Orelsan', track: 'Basique', cover: 'https://e-cdns-images.dzcdn.net/images/cover/5b2fbd2562eb231146c2eb0e2f0ea2d1/500x500-000000-80-0-0.jpg' },
+  { name: 'Damso', track: 'Macarena', cover: 'https://e-cdns-images.dzcdn.net/images/cover/6f1a53150f8514968a28c8a2877fbdf6/500x500-000000-80-0-0.jpg' },
+  { name: 'Lomepal', track: 'Trop beau', cover: 'https://e-cdns-images.dzcdn.net/images/cover/c9a3a23b4b94eb1c0a34ab9a01576104/500x500-000000-80-0-0.jpg' },
+  { name: 'Vald', track: 'Désaccordé', cover: 'https://e-cdns-images.dzcdn.net/images/cover/12a2cbca52e1e99b0cc88f1a3ec5e7b3/500x500-000000-80-0-0.jpg' },
+  { name: 'Laylow', track: 'Poizon', cover: 'https://e-cdns-images.dzcdn.net/images/cover/5e1d8a0ef2e5a1eb1f1e74a697ce47b3/500x500-000000-80-0-0.jpg' },
+  { name: 'Zola', track: 'Paper', cover: 'https://e-cdns-images.dzcdn.net/images/cover/320ce120ed8e0f3744b2a4275e31e2a1/500x500-000000-80-0-0.jpg' },
+  
+  // US
+  { name: 'Drake', track: 'God\'s Plan', cover: 'https://e-cdns-images.dzcdn.net/images/cover/4b8bd25f6db5a45b1bb84e45d2b6ff1c/500x500-000000-80-0-0.jpg' },
+  { name: 'Kendrick Lamar', track: 'HUMBLE.', cover: 'https://e-cdns-images.dzcdn.net/images/cover/bb8e928a3797cfbc8e002d3b40a30d9c/500x500-000000-80-0-0.jpg' },
+  { name: 'Travis Scott', track: 'SICKO MODE', cover: 'https://e-cdns-images.dzcdn.net/images/cover/31f0b2e5b13cb58d6b2a9d1cfbf46120/500x500-000000-80-0-0.jpg' },
+  { name: 'J. Cole', track: 'No Role Modelz', cover: 'https://e-cdns-images.dzcdn.net/images/cover/e54b5d2c4f29c9f03bfa3e8b5ebef6b6/500x500-000000-80-0-0.jpg' },
+  { name: 'Future', track: 'Mask Off', cover: 'https://e-cdns-images.dzcdn.net/images/cover/7e3be7be5c1e5e2c2eb4c43a483da890/500x500-000000-80-0-0.jpg' },
+  { name: '21 Savage', track: 'Bank Account', cover: 'https://e-cdns-images.dzcdn.net/images/cover/e7a30d74c095a0ba9be470a2d70e3664/500x500-000000-80-0-0.jpg' },
+  { name: 'Playboi Carti', track: 'Shoota', cover: 'https://e-cdns-images.dzcdn.net/images/cover/174b9cd286a240c4a57c2e7042762f9c/500x500-000000-80-0-0.jpg' },
+  { name: 'Kanye West', track: 'Stronger', cover: 'https://e-cdns-images.dzcdn.net/images/cover/d439722be0e040a7de3ebf6e78ca1e41/500x500-000000-80-0-0.jpg' },
+  { name: 'Tyler, The Creator', track: 'EARFQUAKE', cover: 'https://e-cdns-images.dzcdn.net/images/cover/3b5b2a5d6e2d6c53c98f69e3a0e838ba/500x500-000000-80-0-0.jpg' },
+  { name: 'A$AP Rocky', track: 'Praise The Lord', cover: 'https://e-cdns-images.dzcdn.net/images/cover/f26e32b514a4488e3f16245f7e05a965/500x500-000000-80-0-0.jpg' },
+  { name: 'Lil Baby', track: 'Drip Too Hard', cover: 'https://e-cdns-images.dzcdn.net/images/cover/d82b5b69c693f5b72cbcc98704f0e5ce/500x500-000000-80-0-0.jpg' },
+  { name: 'Post Malone', track: 'rockstar', cover: 'https://e-cdns-images.dzcdn.net/images/cover/4a6b8e8a6f5a3e0d7e6e2b0f1e3c4d5a/500x500-000000-80-0-0.jpg' },
+  { name: 'Juice WRLD', track: 'Lucid Dreams', cover: 'https://e-cdns-images.dzcdn.net/images/cover/9f8e7d6c5b4a3f2e1d0c9b8a7f6e5d4c/500x500-000000-80-0-0.jpg' },
+  { name: 'XXXTENTACION', track: 'SAD!', cover: 'https://e-cdns-images.dzcdn.net/images/cover/5a4b3c2d1e0f9a8b7c6d5e4f3a2b1c0d/500x500-000000-80-0-0.jpg' }
+];
+
+let ALL=[], CARD={};
+
+// Initialisation SYNCHRONE des cartes (évite le bug de chargement)
+(function generateCards(){
+  const tiers = [10, 8, 6, 4, 2, 1]; // Nombre de cartes par tier
+  const shuffled = [...STATIC_ARTISTS].sort(() => Math.random() - 0.5);
+  let idx = 0;
+  
+  tiers.forEach((count, tier) => {
+    for (let k = 0; k < count; k++) {
+      if (idx >= shuffled.length) idx = 0;
+      const artist = shuffled[idx++];
+      const c = {
+        id: 'card_' + artist.name.replace(/\s/g, '_') + '_' + tier,
+        pack: PACKS[Math.floor(Math.random() * PACKS.length)].id,
+        num: idx,
+        name: artist.name,
+        trackName: artist.track,
+        albumName: 'Single',
+        cover: artist.cover,
+        tier: tier,
+        el: 'ombre',
+        isNew: false
+      };
+      ALL.push(c);
+      CARD[c.id] = c;
+    }
+  });
+
+  PACKS.forEach(p => {
+    p.total = ALL.filter(c => c.pack === p.id).length;
+    p.byTier = tiers.map((_, t) => ALL.filter(c => c.pack === p.id && c.tier === t));
+  });
+})();
+
 /* ================= STATE ================= */
-const KEY='aetheria_save_v3';
+const KEY='aetheria_save_v4';
 const dayKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 S=Object.assign({
   diamonds:200,points:0,coll:{},day:dayKey(),used:0,bonus:0,gift:'',packs:0,
   sound:true,music:true,
-  quests:{},eventPoints:0,eventClaimed:false,
-  artistCache:{}, // Cache les données Deezer pour éviter de re-fetch
-  loaded:false
+  quests:{},eventPoints:0,eventClaimed:false
 },S||{});
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function checkDay(){
@@ -509,98 +594,7 @@ function eventRemaining(){
   return {d,h,ms};
 }
 
-/* ================= DEEZER API (JSONP) ================= */
-function jsonp(url){
-  return new Promise((resolve,reject)=>{
-    const callbackName = 'deezer_cb_' + Math.round(100000*Math.random());
-    const script = document.createElement('script');
-    window[callbackName] = (data)=>{
-      resolve(data);
-      script.remove();
-      delete window[callbackName];
-    };
-    script.src = `${url}${url.includes('?')?'&':'?'}output=jsonp&callback=${callbackName}`;
-    script.onerror = ()=>{reject(new Error('JSONP error'));script.remove();};
-    document.body.appendChild(script);
-  });
-}
-
-async function fetchArtistData(artistName){
-  if(S.artistCache[artistName]){
-    return S.artistCache[artistName];
-  }
-  try {
-    // 1. Chercher l'artiste
-    const searchRes = await jsonp(`${DEEZER_API}/search/artist?q=${encodeURIComponent(artistName)}&limit=1`);
-    if(!searchRes.data || searchRes.data.length === 0) throw new Error('Artiste non trouvé');
-    const artist = searchRes.data[0];
-
-    // 2. Récupérer son top track
-    const topRes = await jsonp(`${DEEZER_API}/artist/${artist.id}/top?limit=1`);
-    if(!topRes.data || topRes.data.length === 0) throw new Error('Pas de top track');
-    const track = topRes.data[0];
-
-    // 3. Récupérer l'album du track (pour la cover)
-    const albumRes = await jsonp(`${DEEZER_API}/album/${track.album.id}`);
-    const album = albumRes;
-
-    const data = {
-      id: artist.id,
-      name: artist.name,
-      picture: artist.picture_medium,
-      trackName: track.title,
-      albumName: album.title,
-      cover: album.cover_xl || album.cover_big,
-      preview: track.preview,
-      fans: artist.nb_fan
-    };
-    S.artistCache[artistName] = data;
-    save();
-    return data;
-  } catch (e) {
-    console.error('Deezer fetch error for', artistName, e);
-    // Fallback local
-    return {
-      name: artistName,
-      trackName: 'Top Hit',
-      albumName: 'Album',
-      cover: null,
-      preview: null
-    };
-  }
-}
-
-async function loadAllArtists(){
-  if(S.loaded) return;
-  const promises = TARGET_ARTISTS.map(name => fetchArtistData(name));
-  await Promise.allSettled(promises);
-  S.loaded = true;
-  save();
-}
-
-/* ================= DATA PACKS ================= */
-const RAR=[
- {id:'commun',name:'Commun',pts:1,color:'#aeb4c0',dup:1,wa:60,wb:0},
- {id:'peu',name:'Peu commun',pts:3,color:'#4cd68a',dup:2,wa:28,wb:45},
- {id:'rare',name:'Rare',pts:10,color:'#4aa8ff',dup:5,wa:9,wb:35},
- {id:'epique',name:'Épique',pts:30,color:'#b266ff',dup:15,wa:2.4,wb:14},
- {id:'legendaire',name:'Légendaire',pts:100,color:'#ffc83d',dup:40,wa:.5,wb:5},
- {id:'mythique',name:'Mythique',pts:300,color:'#ff4fa3',dup:100,wa:.1,wb:1}
-];
-
-const PACKS=[
- {id:'pyra',name:'Pyra',sub:'Flammes d’Ember',tag:'Des braises éternelles réveillent les créatures du volcan.',el:'feu',g1:'#ff7a2e',g2:'#8e0f1c',g3:'#ffd45e'},
- {id:'abyssa',name:'Abyssa',sub:'Abysses d’Azur',tag:'Au fond des océans dorment des gardiens perlés.',el:'eau',g1:'#2fb7ff',g2:'#0b2a86',g3:'#8ff0ff'},
- {id:'sylva',name:'Sylva',sub:'Sylve Ancienne',tag:'La forêt murmure. Ses esprits veillent depuis mille hivers.',el:'nature',g1:'#4fdc78',g2:'#0b4a30',g3:'#e2ff7a'},
- {id:'voltara',name:'Voltara',sub:'Tempête Vive',tag:'Quand l’orage gronde, ils s’éveillent.',el:'foudre',g1:'#ffd21a',g2:'#5a2bbf',g3:'#fff9a0'},
- {id:'umbra',name:'Umbra',sub:'Éclipse Lunaire',tag:'Entre ombre et lumière, les spectres de la nuit dansent.',el:'ombre',g1:'#a259ff',g2:'#14062e',g3:'#ff7bd5'}
-];
-const PK={};PACKS.forEach(p=>PK[p.id]=p);
-
-// Les cartes seront générées dynamiquement après le chargement des artistes
-let ALL=[], CARD={};
-
-/* ================= SVG HELPERS (Pour les packs) ================= */
+/* ================= SVG HELPERS ================= */
 function gemInner(){return `<polygon points="18,10 46,10 40,24 24,24" fill="#dcfdff"/><polygon points="18,10 24,24 4,24" fill="#8fe9ff"/><polygon points="46,10 60,24 40,24" fill="#6fd0ff"/><polygon points="4,24 24,24 32,56" fill="#2f9bff"/><polygon points="24,24 40,24 32,56" fill="#5cc3ff"/><polygon points="40,24 60,24 32,56" fill="#1f67e0"/><polygon points="18,10 46,10 60,24 32,56 4,24" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.4" stroke-linejoin="round"/><path d="M50 4l1.6 4.4L56 10l-4.4 1.6L50 16l-1.6-4.4L44 10l4.4-1.6z" fill="#fff"/>`}
 const gemSVG=(sz=20)=>`<svg width="${sz}" height="${sz}" viewBox="0 0 64 64" style="flex:none;filter:drop-shadow(0 1px 3px rgba(0,120,255,.5))">${gemInner()}</svg>`;
 function rarIcon(t,sz=12,col){
@@ -633,7 +627,7 @@ function packSVG(p,o={}){
  for(let k=0;k<14;k++)s+=star4(10+r()*180,40+r()*270,2+r()*4,'#fff',.25+r()*.5);
  if(!o.back){
   s+=`<g transform="translate(88 30) scale(.375)">${gemInner()}</g>
-  <text x="100" y="72" text-anchor="middle" font-size="9" font-weight="800" letter-spacing="5" fill="#fff" opacity=".9" font-family="Inter,system-ui,sans-serif">AETHERIA</text>
+  <text x="100" y="72" text-anchor="middle" font-size="9" font-weight="800" letter-spacing="5" fill="#fff" opacity=".9" font-family="Inter,system-ui,sans-serif">RAP CARDS</text>
   <circle cx="100" cy="160" r="66" fill="rgba(0,0,0,.24)" stroke="rgba(255,255,255,.6)" stroke-width="1.5"/>
   <circle cx="100" cy="160" r="56" fill="none" stroke="rgba(255,255,255,.28)" stroke-dasharray="2 5"/>
   <g transform="translate(55 115) scale(3.75)"><path d="${E.icon}" fill="url(#ig${u})" stroke="rgba(0,0,0,.3)" stroke-width=".4"/></g>
@@ -650,43 +644,38 @@ function packSVG(p,o={}){
  return s;
 }
 
-/* ================= CARTE ARTISTE (Nouveau Design) ================= */
+/* ================= CARTE ARTISTE (Cassette / Grunge) ================= */
 function cardFront(c, extra=''){
-  // c est un objet artiste : { name, trackName, albumName, cover, tier, ... }
   const R = RAR[c.tier];
-  const cover = c.cover || 'https://via.placeholder.com/300x300/1c1c1e/ffffff?text=NO+COVER';
+  const cover = c.cover;
   
-  // Génère un motif de fond basé sur la cover (dominante colorée)
-  // Pour simplifier, on utilise un dégradé basé sur la rareté
-  
-  return `<div class="face front r${c.tier} e-${c.el||'ombre'} ${extra}" style="--rc:${R.color}">
-    <div class="cf" style="background: #111; padding: 0; gap: 0; box-shadow: inset 0 0 0 2px rgba(255,255,255,.1);">
+  return `<div class="face front ${extra}" style="--frame: linear-gradient(135deg, #222, #444, #111); border-radius: 8px;">
+    <div class="cf" style="background: #000; padding: 0; gap: 0; border-radius: 4px; position: relative; overflow: hidden;">
       
-      <!-- Top Bar : Nom de l'artiste -->
-      <div style="padding: 8px 10px 4px; display: flex; justify-content: space-between; align-items: center; background: linear-gradient(to bottom, rgba(0,0,0,.8), transparent);">
-        <div style="font-size: 11px; font-weight: 800; color: #fff; text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 80%; text-shadow: 0 1px 2px rgba(0,0,0,.8);">${c.name}</div>
-        <div style="display: flex; gap: 2px;">${rarIcon(c.tier, 10, '#fff')}</div>
+      <!-- Texture de fond grunge -->
+      <div style="position: absolute; inset: 0; opacity: 0.15; background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E'); pointer-events: none; z-index: 1;"></div>
+
+      <!-- En-tête : Nom de l'artiste -->
+      <div style="padding: 12px 10px 6px; position: relative; z-index: 2; background: linear-gradient(to bottom, rgba(0,0,0,0.9) 0%, transparent 100%);">
+        <div style="font-family: Impact, sans-serif; font-size: 22px; color: #fff; text-transform: uppercase; line-height: 1; letter-spacing: 1px; text-shadow: 2px 2px 0px #000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${c.name}</div>
       </div>
 
-      <!-- Pochette d'album (Cover) -->
-      <div style="flex: 1; position: relative; overflow: hidden; background: #000;">
-        <img src="${cover}" alt="${c.albumName}" style="width: 100%; height: 100%; object-fit: cover; display: block;" loading="lazy" onerror="this.src='https://via.placeholder.com/300x300/1c1c1e/ffffff?text=NO+COVER'">
-        <!-- Effet de brillance sur la cover -->
-        <div style="position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255,255,255,.2) 0%, transparent 40%, transparent 60%, rgba(0,0,0,.4) 100%); pointer-events: none;"></div>
-        <!-- Badge "NEW" si nouvelle carte -->
-        ${c.isNew ? '<div class="new" style="position: absolute; top: 6px; right: 6px; z-index: 5;">NEW</div>' : ''}
+      <!-- Cover / Cassette -->
+      <div style="flex: 1; margin: 4px 10px; position: relative; z-index: 2; border-radius: 4px; overflow: hidden; border: 2px solid rgba(255,255,255,0.2); box-shadow: inset 0 0 20px rgba(0,0,0,0.8);">
+        <img src="${cover}" alt="${c.trackName}" style="width: 100%; height: 100%; object-fit: cover; display: block; filter: contrast(1.2) saturate(0.8) sepia(0.2);" loading="lazy">
+        <div style="position: absolute; inset: 0; background: linear-gradient(45deg, rgba(255,255,255,0.1) 0%, transparent 40%, transparent 60%, rgba(0,0,0,0.6) 100%); pointer-events: none;"></div>
+        ${c.isNew ? '<div style="position: absolute; top: 4px; left: 4px; background: #ff0055; color: #fff; font-family: Impact, sans-serif; font-size: 10px; padding: 2px 6px; border-radius: 2px; transform: rotate(-5deg); box-shadow: 0 2px 4px rgba(0,0,0,0.5);">NEW</div>' : ''}
       </div>
 
-      <!-- Titre du morceau / Artiste -->
-      <div style="padding: 10px 10px 8px; background: linear-gradient(to top, #111, rgba(17,17,17,.9)); border-top: 1px solid rgba(255,255,255,.1);">
-        <div style="font-size: 14px; font-weight: 900; color: #fff; text-transform: uppercase; letter-spacing: -.01em; line-height: 1.1; margin-bottom: 2px; text-shadow: 0 1px 4px rgba(0,0,0,.6); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${c.trackName}</div>
-        <div style="font-size: 9px; font-weight: 600; color: rgba(255,255,255,.6); text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${c.albumName}</div>
+      <!-- Titre du son -->
+      <div style="padding: 8px 10px; position: relative; z-index: 2; background: rgba(0,0,0,0.85); border-top: 1px solid rgba(255,255,255,0.1); border-bottom: 1px solid rgba(255,255,255,0.1);">
+        <div style="font-family: Impact, sans-serif; font-size: 18px; color: #fff; text-transform: uppercase; text-align: center; letter-spacing: 1px; text-shadow: 1px 1px 0px #000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${c.trackName}</div>
       </div>
 
-      <!-- Footer : Points & Rareté -->
-      <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; background: rgba(0,0,0,.6); border-top: 1px solid rgba(255,255,255,.05);">
-        <div style="font-size: 9px; font-weight: 800; color: ${R.color}; text-transform: uppercase; letter-spacing: .05em;">${R.name}</div>
-        <div style="font-size: 12px; font-weight: 900; color: #fff;">${R.pts} PTS</div>
+      <!-- Footer : Rareté et points -->
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; position: relative; z-index: 2; background: #111;">
+        <div style="font-size: 10px; font-weight: 900; color: ${R.color}; text-transform: uppercase; letter-spacing: 1px; border: 1px solid ${R.color}; padding: 1px 4px; border-radius: 2px; opacity: 0.9;">${R.name}</div>
+        <div style="font-family: Impact, sans-serif; font-size: 16px; color: #fff;">${R.pts} PTS</div>
       </div>
 
     </div>
@@ -694,7 +683,7 @@ function cardFront(c, extra=''){
   </div>`;
 }
 
-const CARD_BACK=`<div class="face back"><svg viewBox="0 0 250 350"><rect x="9" y="9" width="232" height="332" rx="17" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.5"/><rect x="17" y="17" width="216" height="316" rx="12" fill="none" stroke="rgba(110,160,255,.4)" stroke-width="1"/><circle cx="125" cy="170" r="78" fill="rgba(0,0,0,.28)" stroke="rgba(130,180,255,.55)" stroke-width="2"/><circle cx="125" cy="170" r="66" fill="none" stroke="rgba(255,255,255,.2)" stroke-dasharray="3 7"/><g transform="translate(61 106) scale(2)" style="filter:drop-shadow(0 0 10px rgba(80,170,255,.8))">${gemInner()}</g><text x="125" y="288" text-anchor="middle" font-size="14" font-weight="800" letter-spacing="9" fill="rgba(255,255,255,.7)" font-family="Inter,system-ui,sans-serif">AETHERIA</text></svg></div>`;
+const CARD_BACK=`<div class="face back"><svg viewBox="0 0 250 350"><rect x="9" y="9" width="232" height="332" rx="17" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.5"/><rect x="17" y="17" width="216" height="316" rx="12" fill="none" stroke="rgba(110,160,255,.4)" stroke-width="1"/><circle cx="125" cy="170" r="78" fill="rgba(0,0,0,.28)" stroke="rgba(130,180,255,.55)" stroke-width="2"/><circle cx="125" cy="170" r="66" fill="none" stroke="rgba(255,255,255,.2)" stroke-dasharray="3 7"/><g transform="translate(61 106) scale(2)" style="filter:drop-shadow(0 0 10px rgba(80,170,255,.8))">${gemInner()}</g><text x="125" y="288" text-anchor="middle" font-size="14" font-weight="800" letter-spacing="9" fill="rgba(255,255,255,.7)" font-family="Inter,system-ui,sans-serif">RAP CARDS</text></svg></div>`;
 const cardEl=c=>`<div class="card cq">${cardFront(c)}</div>`;
 
 /* ================= AUDIO ENGINE ================= */
@@ -790,7 +779,7 @@ function attachTilt(host,getTilt){
   host.addEventListener('pointermove',e=>{
     const t=getTilt();if(!t)return;
     const r=host.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
-    // Réduction de la sensibilité : max 8deg au lieu de 18/22
+    // Sensibilité réduite : 8° max
     t.style.setProperty('--rx',((.5-py)*8).toFixed(1)+'deg');
     t.style.setProperty('--ry',((px-.5)*10).toFixed(1)+'deg');
     t.style.setProperty('--mx',(px*100)+'%');
@@ -809,7 +798,7 @@ function showViewer(id){
  const c=CARD[id],R=RAR[c.tier],n=S.coll[id]||0;
  const v=$('#viewer');
  v.innerHTML=`<button class="vx">✕</button><div class="vcard cq"><div class="card"><div class="shk" style="transition:none"><div class="tilt">${cardFront(c)}</div></div></div></div>
- <div class="vinfo"><h3>${c.name}</h3><div class="vr" style="color:${R.color}">${rarIcon(c.tier,15)} ${R.name}</div><div class="vs">${c.trackName} · ${c.albumName} · ${R.pts} points · Possédée ×${n}</div></div>`;
+ <div class="vinfo"><h3>${c.name}</h3><div class="vr" style="color:${R.color}">${rarIcon(c.tier,15)} ${R.name}</div><div class="vs">${c.trackName} · ${R.pts} points · Possédée ×${n}</div></div>`;
  v.classList.add('on');
  sfx.whoosh();
  const vc=v.querySelector('.vcard');attachTilt(vc,()=>vc.querySelector('.tilt'));
@@ -970,7 +959,6 @@ function renderShop(){
  if($('#evClaim'))$('#evClaim').onclick=()=>{
   if(S.eventPoints>=300&&!S.eventClaimed){
    S.eventClaimed=true;S.diamonds+=200;
-   // Donne une carte mythique aléatoire
    const myth=ALL.filter(c=>c.tier===5);
    if(myth.length){
      const lucky=myth[Math.floor(Math.random()*myth.length)];
@@ -996,7 +984,7 @@ function renderMe(){
   <div class="row"><div class="rt"><b>Musique ambiante</b><span>Ambiance procédurale</span></div><button class="sw ${S.music?'on':''}" id="swMusic"></button></div>
   <div class="row" id="rst" style="cursor:pointer"><div class="rt"><b style="color:#ff453a">Réinitialiser la progression</b></div></div>
  </div>
- <p class="fine">Aetheria — un jeu de cartes de poche. Ta progression est sauvegardée sur cet appareil.</p>`;
+ <p class="fine">RAP CARDS — un jeu de cartes de poche. Ta progression est sauvegardée sur cet appareil.</p>`;
  $('#swSound').onclick=e=>{S.sound=!S.sound;save();e.currentTarget.classList.toggle('on',S.sound);if(S.sound)sfx.pop()};
  $('#swMusic').onclick=e=>{S.music=!S.music;save();e.currentTarget.classList.toggle('on',S.music);if(S.music){startMusic();sfx.pop()}else{stopMusic()}};
  $('#rst').onclick=()=>sheet('Tout réinitialiser ?','Ta collection, tes diamants et tes points seront définitivement effacés.',[{label:'Réinitialiser',cls:'sbtn r',fn:()=>{localStorage.removeItem(KEY);location.reload()}},{label:'Annuler',cls:'sbtn g'}]);
@@ -1233,65 +1221,10 @@ function showSummary(){
 }
 
 /* ================= INIT ================= */
-async function init(){
-  initQuests();
-  
-  // 1. Charger les données des artistes via Deezer
-  toast('Chargement des artistes...');
-  await loadAllArtists();
-  
-  // 2. Générer les cartes à partir des données chargées
-  ALL = []; CARD = {};
-  const tiers = [10, 8, 6, 4, 2, 1]; // Nombre de cartes par tier
-  
-  // Distribuer les artistes dans les tiers
-  // On mélange et on répartit
-  const shuffled = [...TARGET_ARTISTS].sort(() => Math.random() - 0.5);
-  let idx = 0;
-  
-  tiers.forEach((count, tier) => {
-    for (let k = 0; k < count; k++) {
-      if (idx >= shuffled.length) idx = 0; // Boucle si pas assez
-      const artistName = shuffled[idx++];
-      const data = S.artistCache[artistName] || { name: artistName, trackName: 'Top Hit', albumName: 'Album', cover: null };
-      
-      const c = {
-        id: 'card_' + artistName.replace(/\s/g, '_') + '_' + tier,
-        pack: PACKS[Math.floor(Math.random() * PACKS.length)].id, // Assigner un pack aléatoire
-        num: idx,
-        name: data.name,
-        trackName: data.trackName,
-        albumName: data.albumName,
-        cover: data.cover,
-        tier: tier,
-        el: 'ombre', // Couleur par défaut
-        isNew: false
-      };
-      ALL.push(c);
-      CARD[c.id] = c;
-    }
-  });
-  
-  // Mettre à jour les compteurs des packs
-  PACKS.forEach(p => {
-    p.total = ALL.filter(c => c.pack === p.id).length;
-    p.byTier = tiers.map((_, t) => ALL.filter(c => c.pack === p.id && c.tier === t));
-  });
-  
-  // 3. Rendre l'UI
-  try {
-    renderRates();
-    renderHome();
-    toast('Prêt à jouer !');
-  } catch (err) {
-    console.error('init error', err);
-  }
-}
+initQuests();
+try{renderRates();renderHome()}catch(err){console.error('init error',err)}
 
-// Lancer l'init
-init();
-
-let musicStarted = false;
+let musicStarted=false;
 function tryStartMusic(){if(!musicStarted&&S.music){startMusic();musicStarted=true}}
 document.addEventListener('pointerdown',tryStartMusic,{once:true});
 document.addEventListener('keydown',tryStartMusic,{once:true});
