@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Aetheria — Cartes de poche</title>
+<title>Aetheria — Rap Cards</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -41,6 +41,10 @@ h1{font-size:36px;font-weight:800;letter-spacing:-.025em;line-height:1.05;margin
 .dpill svg{width:20px;height:20px}
 .sec{font-size:23px;font-weight:700;letter-spacing:-.015em;margin:34px 24px 14px}
 .fine{font-size:12px;color:var(--l3);margin:14px 28px;line-height:1.5}
+
+/* Logo */
+.logo-header{height:36px;margin-bottom:8px;}
+.logo-header img{height:100%;width:auto;object-fit:contain;}
 
 /* today card */
 .today{margin:0 20px;background:linear-gradient(160deg,rgba(36,36,40,.9),rgba(26,26,29,.95));backdrop-filter:blur(24px);border:1px solid var(--glass-border);border-radius:24px;padding:20px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;position:relative;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
@@ -142,9 +146,9 @@ h1{font-size:36px;font-weight:800;letter-spacing:-.025em;line-height:1.05;margin
 
 /* profile */
 .me{display:flex;flex-direction:column;align-items:center;padding:12px 24px 12px}
-.avatar{width:104px;height:104px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#2a3a7a,#0a0d1e);display:grid;place-items:center;box-shadow:0 0 0 3px rgba(255,255,255,.12),0 16px 46px rgba(10,132,255,.35);animation:avfloat 5s ease-in-out infinite}
+.avatar{width:104px;height:104px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#2a3a7a,#0a0d1e);display:grid;place-items:center;box-shadow:0 0 0 3px rgba(255,255,255,.12),0 16px 46px rgba(10,132,255,.35);animation:avfloat 5s ease-in-out infinite;overflow:hidden}
 @keyframes avfloat{50%{transform:translateY(-4px)}}
-.avatar svg{width:60px;height:60px}
+.avatar img{width:60px;height:60px;object-fit:contain}
 .me h2{font-size:25px;font-weight:800;margin:14px 0 3px;letter-spacing:-.025em}
 .lvl{font-size:14px;color:var(--l2)}
 .me .bar{width:230px;margin-top:12px}
@@ -189,7 +193,7 @@ h1{font-size:36px;font-weight:800;letter-spacing:-.025em;line-height:1.05;margin
 @keyframes tin{from{transform:translateY(-30px) scale(.9);opacity:0}}
 @keyframes tout{to{transform:translateY(-20px);opacity:0}}
 
-/* ============ CARDS (améliorées) ============ */
+/* ============ CARDS (style cassette / street) ============ */
 .cq{container-type:inline-size}
 .card{position:relative;width:100%;aspect-ratio:5/7}
 .face{position:absolute;inset:0;border-radius:6.2cqw;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;isolation:isolate}
@@ -343,7 +347,7 @@ h1{font-size:36px;font-weight:800;letter-spacing:-.025em;line-height:1.05;margin
 <main>
   <section id="v-packs" class="view active">
     <header class="hdr">
-      <div><div class="cap" id="dateCap"></div><h1>Packs</h1></div>
+      <div><div class="logo-header"><img src="./4653A3D7-57CF-4435-833B-3BB48CB7B2B7.png" alt="Logo"></div><h1>Packs</h1></div>
       <button class="dpill" data-go="shop"><span class="gemi"></span><span class="dc">0</span><i>+</i></button>
     </header>
     <div class="today" id="today"></div>
@@ -359,7 +363,7 @@ h1{font-size:36px;font-weight:800;letter-spacing:-.025em;line-height:1.05;margin
   </section>
 
   <section id="v-coll" class="view">
-    <header class="hdr"><div><div class="cap">TON ALBUM</div><h1>Collection</h1></div><button class="dpill" data-go="shop"><span class="gemi"></span><span class="dc">0</span><i>+</i></button></header>
+    <header class="hdr"><div><div class="logo-header"><img src="./4653A3D7-57CF-4435-833B-3BB48CB7B2B7.png" alt="Logo"></div><div class="cap">TON ALBUM</div><h1>Collection</h1></div><button class="dpill" data-go="shop"><span class="gemi"></span><span class="dc">0</span><i>+</i></button></header>
     <div class="cprog"><div class="tt"><span>Cartes découvertes</span><span id="collStat"></span></div><div class="bar"><i id="collBar" style="width:0"></i></div></div>
     <div class="chips" id="chipPack"></div>
     <div class="chips" id="chipRar"></div>
@@ -367,12 +371,12 @@ h1{font-size:36px;font-weight:800;letter-spacing:-.025em;line-height:1.05;margin
   </section>
 
   <section id="v-shop" class="view">
-    <header class="hdr"><div><div class="cap">DIAMANTS</div><h1>Boutique</h1></div><button class="dpill"><span class="gemi"></span><span class="dc">0</span></button></header>
+    <header class="hdr"><div><div class="logo-header"><img src="./4653A3D7-57CF-4435-833B-3BB48CB7B2B7.png" alt="Logo"></div><div class="cap">DIAMANTS</div><h1>Boutique</h1></div><button class="dpill"><span class="gemi"></span><span class="dc">0</span></button></header>
     <div id="shopBody"></div>
   </section>
 
   <section id="v-me" class="view">
-    <header class="hdr"><div><div class="cap">COMPTE</div><h1>Profil</h1></div></header>
+    <header class="hdr"><div><div class="logo-header"><img src="./4653A3D7-57CF-4435-833B-3BB48CB7B2B7.png" alt="Logo"></div><div class="cap">COMPTE</div><h1>Profil</h1></div></header>
     <div id="meBody"></div>
   </section>
 </main>
@@ -429,68 +433,36 @@ function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a
 function hash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
 const pad=n=>String(n).padStart(3,'0');
 
-/* ================= data (inchangé pour la stabilité) ================= */
-const RAR=[
- {id:'commun',name:'Commun',pts:1,color:'#aeb4c0',dup:1,wa:60,wb:0},
- {id:'peu',name:'Peu commun',pts:3,color:'#4cd68a',dup:2,wa:28,wb:45},
- {id:'rare',name:'Rare',pts:10,color:'#4aa8ff',dup:5,wa:9,wb:35},
- {id:'epique',name:'Épique',pts:30,color:'#b266ff',dup:15,wa:2.4,wb:14},
- {id:'legendaire',name:'Légendaire',pts:100,color:'#ffc83d',dup:40,wa:.5,wb:5},
- {id:'mythique',name:'Mythique',pts:300,color:'#ff4fa3',dup:100,wa:.1,wb:1}
-];
-const EL={
- feu:{n:'Feu',c1:'#ff6a2b',c2:'#ffd45e',dk:'#5a1206',bgA:'#ff9a52',bgB:'#4a0f0a',icon:'M12.5 2c.5 3.5 5.5 5.7 5.5 11a6 6 0 0 1-12 0c0-2.3 1.2-3.8 2.6-5 .1 1.8.8 2.8 1.9 3.2C9.7 8 10.8 4.6 12.5 2z'},
- eau:{n:'Eau',c1:'#2f9bff',c2:'#8ff0ff',dk:'#082a5c',bgA:'#4fd0ff',bgB:'#06204a',icon:'M12 2.5s6.5 6.6 6.5 11.3a6.5 6.5 0 0 1-13 0C5.5 9.1 12 2.5 12 2.5z'},
- nature:{n:'Nature',c1:'#3ec96a',c2:'#d6f76b',dk:'#0c3d1c',bgA:'#7fe58a',bgB:'#0a2e16',icon:'M20.5 3.5C11 3 4.5 8 4.5 14.5c0 1.7.6 3 1.6 4L4 21.5l1.5.5 2.3-2.5c1.2.6 2.5.9 3.9.9 6.3 0 9-6.5 8.8-17z'},
- foudre:{n:'Foudre',c1:'#ffc400',c2:'#fff27a',dk:'#5a4200',bgA:'#ffe45c',bgB:'#2a2368',icon:'M13.5 2 5 13.5h5.5L9.5 22 19 10h-5.8z'},
- ombre:{n:'Ombre',c1:'#8a4dff',c2:'#e07bff',dk:'#1d0b45',bgA:'#9d5cff',bgB:'#10061f',icon:'M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z'}
-};
-const ELK=Object.keys(EL);
-const NAMES={feu:['Pyro','Ember','Cinder','Flamm','Brasi','Ignis','Solar','Magm'],eau:['Aqua','Mari','Nérei','Ondi','Coral','Lagu','Glaci','Tidal'],nature:['Sylv','Flor','Mouss','Ronc','Foli','Pous','Germ','Lian'],foudre:['Volt','Zapi','Fulg','Tonn','Éclar','Arcu','Stati','Ioni'],ombre:['Umbr','Noct','Lunar','Créps','Mort','Ténéb','Sombr','Éclips']};
-const SUF=['ix','ora','ou','ite','ara','el','on','ila','yx','ino','ule','is'];
-const ATK={feu:['Braise folle','Souffle ardent','Nova solaire','Éruption','Griffe cendrée','Danse de flammes'],eau:['Jet d’écume','Marée haute','Vague perlée','Tourbillon','Bulle choc','Déluge'],nature:['Fouet de lianes','Spore sucrée','Tempête de feuilles','Racine folle','Pollen','Croissance'],foudre:['Éclair vif','Arc statique','Foudre en chaîne','Décharge','Orage','Tonnerre'],ombre:['Éclat sombre','Voile lunaire','Cauchemar','Éclipse','Murmure','Griffe d’ombre']};
-const KIND=['Créature','Esprit','Bête','Gardien','Spectre'];
-const PACKS=[
- {id:'pyra',name:'Pyra',sub:'Flammes d’Ember',tag:'Des braises éternelles réveillent les créatures du volcan. Brûlantes, farouches, et prêtes à tout embraser.',el:'feu',g1:'#ff7a2e',g2:'#8e0f1c',g3:'#ffd45e'},
- {id:'abyssa',name:'Abyssa',sub:'Abysses d’Azur',tag:'Au fond des océans dorment des gardiens perlés. Leur chant fait trembler les marées.',el:'eau',g1:'#2fb7ff',g2:'#0b2a86',g3:'#8ff0ff'},
- {id:'sylva',name:'Sylva',sub:'Sylve Ancienne',tag:'La forêt murmure. Ses esprits veillent depuis mille hivers sous des feuilles dorées.',el:'nature',g1:'#4fdc78',g2:'#0b4a30',g3:'#e2ff7a'},
- {id:'voltara',name:'Voltara',sub:'Tempête Vive',tag:'Quand l’orage gronde, ils s’éveillent. Vifs comme l’éclair, imprévisibles comme le tonnerre.',el:'foudre',g1:'#ffd21a',g2:'#5a2bbf',g3:'#fff9a0'},
- {id:'umbra',name:'Umbra',sub:'Éclipse Lunaire',tag:'Entre ombre et lumière, les spectres de la nuit dansent sous une lune sans fin.',el:'ombre',g1:'#a259ff',g2:'#14062e',g3:'#ff7bd5'}
-];
-const ALL=[],CARD={};
-PACKS.forEach(p=>{
- const r=mulberry32(hash(p.id)),used=new Set();let n=0;
- p.byTier=[[],[],[],[],[],[]];
- [10,8,6,4,2,1].forEach((cnt,tier)=>{for(let k=0;k<cnt;k++){
-  n++;const el=r()<.65?p.el:ELK[Math.floor(r()*ELK.length)];
-  let name;do{name=NAMES[el][Math.floor(r()*8)]+SUF[Math.floor(r()*SUF.length)]}while(used.has(name));used.add(name);
-  const a=ATK[el],d1=Math.round((10+tier*10+r()*14)/5)*5;
-  const c={id:p.id+'-'+n,pack:p.id,num:n,name,el,tier,hp:50+tier*30+Math.floor(r()*3)*10,seed:hash(p.id+n),kind:KIND[Math.floor(r()*KIND.length)],
-   atk:[[a[Math.floor(r()*3)],d1],[a[3+Math.floor(r()*3)],d1+10+Math.round(r()*3)*10]]};
-  ALL.push(c);CARD[c.id]=c;p.byTier[tier].push(c);
- }});
- p.total=n;
-});
-const PK={};PACKS.forEach(p=>PK[p.id]=p);
+/* ================= CONFIG ================= */
+const LOGO_URL = './4653A3D7-57CF-4435-833B-3BB48CB7B2B7.png';
+const DEEZER_API = 'https://api.deezer.com';
 
-/* ================= state (avec ajouts) ================= */
-const KEY='aetheria_save_v2';
+/* ================= ARTISTES CIBLES (RAP FR/US) ================= */
+const TARGET_ARTISTS = [
+  // US
+  'Drake', 'Kendrick Lamar', 'Travis Scott', 'J. Cole', 'Future', 'Metro Boomin', '21 Savage', 'Playboi Carti',
+  'Kanye West', 'Tyler, The Creator', 'A$AP Rocky', 'Lil Baby', 'Post Malone', 'Juice WRLD', 'XXXTENTACION',
+  // FR
+  'Jul', 'Ninho', 'PLK', 'Gazo', 'Werenoi', 'Tiakola', 'Hamza', 'SDM', 'Booba', 'Kaaris', 'PNL', 'Nekfeu',
+  'Orelsan', 'Damso', 'Lomepal', 'Vald', 'Laylow', 'Zola', 'RK', 'Bosh'
+];
+
+/* ================= STATE ================= */
+const KEY='aetheria_save_v3';
 const dayKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 S=Object.assign({
   diamonds:200,points:0,coll:{},day:dayKey(),used:0,bonus:0,gift:'',packs:0,
   sound:true,music:true,
-  quests:{}, // quêtes journalières
-  eventPoints:0, // points d'événement
-  eventClaimed:false,
-  xp:0, level:1
+  quests:{},eventPoints:0,eventClaimed:false,
+  artistCache:{}, // Cache les données Deezer pour éviter de re-fetch
+  loaded:false
 },S||{});
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function checkDay(){
   if(S.day!==dayKey()){
     S.day=dayKey();S.used=0;S.bonus=0;
-    // Réinitialiser les quêtes journalières
     Object.keys(S.quests).forEach(k=>{delete S.quests[k]});
     save();
   }
@@ -529,16 +501,106 @@ function updateQuest(type,amount=1){
 
 /* ================= ÉVÉNEMENT ================= */
 const EVENT_DURATION=7*24*3600*1000;
-const EVENT_START=Date.now()-2*24*3600*1000; // commencé il y a 2 jours
+const EVENT_START=Date.now()-2*24*3600*1000;
 function eventRemaining(){
   const end=EVENT_START+EVENT_DURATION;
   const ms=Math.max(0,end-Date.now());
   const d=Math.floor(ms/86400000),h=Math.floor(ms%86400000/3600000);
   return {d,h,ms};
 }
-function eventActive(){return eventRemaining().ms>0}
 
-/* ================= svg helpers (inchangé, mais avec améliorations visuelles) ================= */
+/* ================= DEEZER API (JSONP) ================= */
+function jsonp(url){
+  return new Promise((resolve,reject)=>{
+    const callbackName = 'deezer_cb_' + Math.round(100000*Math.random());
+    const script = document.createElement('script');
+    window[callbackName] = (data)=>{
+      resolve(data);
+      script.remove();
+      delete window[callbackName];
+    };
+    script.src = `${url}${url.includes('?')?'&':'?'}output=jsonp&callback=${callbackName}`;
+    script.onerror = ()=>{reject(new Error('JSONP error'));script.remove();};
+    document.body.appendChild(script);
+  });
+}
+
+async function fetchArtistData(artistName){
+  if(S.artistCache[artistName]){
+    return S.artistCache[artistName];
+  }
+  try {
+    // 1. Chercher l'artiste
+    const searchRes = await jsonp(`${DEEZER_API}/search/artist?q=${encodeURIComponent(artistName)}&limit=1`);
+    if(!searchRes.data || searchRes.data.length === 0) throw new Error('Artiste non trouvé');
+    const artist = searchRes.data[0];
+
+    // 2. Récupérer son top track
+    const topRes = await jsonp(`${DEEZER_API}/artist/${artist.id}/top?limit=1`);
+    if(!topRes.data || topRes.data.length === 0) throw new Error('Pas de top track');
+    const track = topRes.data[0];
+
+    // 3. Récupérer l'album du track (pour la cover)
+    const albumRes = await jsonp(`${DEEZER_API}/album/${track.album.id}`);
+    const album = albumRes;
+
+    const data = {
+      id: artist.id,
+      name: artist.name,
+      picture: artist.picture_medium,
+      trackName: track.title,
+      albumName: album.title,
+      cover: album.cover_xl || album.cover_big,
+      preview: track.preview,
+      fans: artist.nb_fan
+    };
+    S.artistCache[artistName] = data;
+    save();
+    return data;
+  } catch (e) {
+    console.error('Deezer fetch error for', artistName, e);
+    // Fallback local
+    return {
+      name: artistName,
+      trackName: 'Top Hit',
+      albumName: 'Album',
+      cover: null,
+      preview: null
+    };
+  }
+}
+
+async function loadAllArtists(){
+  if(S.loaded) return;
+  const promises = TARGET_ARTISTS.map(name => fetchArtistData(name));
+  await Promise.allSettled(promises);
+  S.loaded = true;
+  save();
+}
+
+/* ================= DATA PACKS ================= */
+const RAR=[
+ {id:'commun',name:'Commun',pts:1,color:'#aeb4c0',dup:1,wa:60,wb:0},
+ {id:'peu',name:'Peu commun',pts:3,color:'#4cd68a',dup:2,wa:28,wb:45},
+ {id:'rare',name:'Rare',pts:10,color:'#4aa8ff',dup:5,wa:9,wb:35},
+ {id:'epique',name:'Épique',pts:30,color:'#b266ff',dup:15,wa:2.4,wb:14},
+ {id:'legendaire',name:'Légendaire',pts:100,color:'#ffc83d',dup:40,wa:.5,wb:5},
+ {id:'mythique',name:'Mythique',pts:300,color:'#ff4fa3',dup:100,wa:.1,wb:1}
+];
+
+const PACKS=[
+ {id:'pyra',name:'Pyra',sub:'Flammes d’Ember',tag:'Des braises éternelles réveillent les créatures du volcan.',el:'feu',g1:'#ff7a2e',g2:'#8e0f1c',g3:'#ffd45e'},
+ {id:'abyssa',name:'Abyssa',sub:'Abysses d’Azur',tag:'Au fond des océans dorment des gardiens perlés.',el:'eau',g1:'#2fb7ff',g2:'#0b2a86',g3:'#8ff0ff'},
+ {id:'sylva',name:'Sylva',sub:'Sylve Ancienne',tag:'La forêt murmure. Ses esprits veillent depuis mille hivers.',el:'nature',g1:'#4fdc78',g2:'#0b4a30',g3:'#e2ff7a'},
+ {id:'voltara',name:'Voltara',sub:'Tempête Vive',tag:'Quand l’orage gronde, ils s’éveillent.',el:'foudre',g1:'#ffd21a',g2:'#5a2bbf',g3:'#fff9a0'},
+ {id:'umbra',name:'Umbra',sub:'Éclipse Lunaire',tag:'Entre ombre et lumière, les spectres de la nuit dansent.',el:'ombre',g1:'#a259ff',g2:'#14062e',g3:'#ff7bd5'}
+];
+const PK={};PACKS.forEach(p=>PK[p.id]=p);
+
+// Les cartes seront générées dynamiquement après le chargement des artistes
+let ALL=[], CARD={};
+
+/* ================= SVG HELPERS (Pour les packs) ================= */
 function gemInner(){return `<polygon points="18,10 46,10 40,24 24,24" fill="#dcfdff"/><polygon points="18,10 24,24 4,24" fill="#8fe9ff"/><polygon points="46,10 60,24 40,24" fill="#6fd0ff"/><polygon points="4,24 24,24 32,56" fill="#2f9bff"/><polygon points="24,24 40,24 32,56" fill="#5cc3ff"/><polygon points="40,24 60,24 32,56" fill="#1f67e0"/><polygon points="18,10 46,10 60,24 32,56 4,24" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.4" stroke-linejoin="round"/><path d="M50 4l1.6 4.4L56 10l-4.4 1.6L50 16l-1.6-4.4L44 10l4.4-1.6z" fill="#fff"/>`}
 const gemSVG=(sz=20)=>`<svg width="${sz}" height="${sz}" viewBox="0 0 64 64" style="flex:none;filter:drop-shadow(0 1px 3px rgba(0,120,255,.5))">${gemInner()}</svg>`;
 function rarIcon(t,sz=12,col){
@@ -588,77 +650,54 @@ function packSVG(p,o={}){
  return s;
 }
 
-function creature(c){
- const r=mulberry32(c.seed),E=EL[c.el],t=c.tier,u=++UID,RC=RAR[t].color;
- const pick=a=>a[Math.floor(r()*a.length)],rr=(a,b)=>a+r()*(b-a);
- const cx=100,cy=82,rx=rr(30,38)+t*2.4,ry=rr(27,34)+t*2;
- let s=`<svg viewBox="0 0 200 146" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs>
- <radialGradient id="b${u}" cx=".5" cy=".55" r=".8"><stop offset="0" stop-color="${E.bgA}"/><stop offset="1" stop-color="${E.bgB}"/></radialGradient>
- <linearGradient id="y${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${E.c2}"/><stop offset="1" stop-color="${E.c1}"/></linearGradient></defs>
- <rect width="200" height="146" fill="url(#b${u})"/>`;
- for(let k=0;k<6+t*2;k++)s+=`<path d="${E.icon}" transform="translate(${rr(5,185).toFixed(1)} ${rr(4,130).toFixed(1)}) scale(${rr(.5,1.4).toFixed(2)}) rotate(${rr(-30,30).toFixed(0)} 12 12)" fill="${E.c2}" opacity="${rr(.08,.28).toFixed(2)}"/>`;
- if(t>=3){for(let k=0;k<14;k++){const a=k/14*6.283;s+=`<line x1="${cx}" y1="${cy}" x2="${(cx+Math.cos(a)*140).toFixed(1)}" y2="${(cy+Math.sin(a)*140).toFixed(1)}" stroke="${RC}" stroke-width="5" opacity=".13"/>`}
-  s+=`<circle cx="${cx}" cy="${cy}" r="62" fill="none" stroke="${RC}" stroke-width="2" opacity=".5"/><circle cx="${cx}" cy="${cy}" r="76" fill="none" stroke="#fff" stroke-width="1" opacity=".25" stroke-dasharray="3 6"/>`}
- s+=`<ellipse cx="${cx}" cy="${cy+ry+2}" rx="${(rx*1.05).toFixed(1)}" ry="7" fill="rgba(0,0,0,.3)"/>`;
- if(r()<.45||t>=4){
-  const w=`<path d="M${cx-rx*.7},${cy-8} C${cx-rx-48},${cy-62} ${cx-rx-58},${cy+8} ${cx-rx*.6},${cy+16}Z" fill="${E.c2}" stroke="${E.dk}" stroke-width="2.2" stroke-linejoin="round"/><path d="M${cx-rx*.75},${cy-4} C${cx-rx-30},${cy-36} ${cx-rx-36},${cy+2} ${cx-rx*.65},${cy+10}" fill="none" stroke="${E.c1}" stroke-width="3" opacity=".6"/>`;
-  s+=w+`<g transform="translate(200 0) scale(-1 1)">${w}</g>`;
- }
- if(r()<.75){
-  const sx=cx+rx*.6,sy=cy+ry*.55,a1=rr(30,44),b1=rr(4,14),a2=rr(30,40),b2=-rr(20,32);
-  s+=`<path d="M${sx},${sy} q${a1.toFixed(1)},${b1.toFixed(1)} ${a2.toFixed(1)},${b2.toFixed(1)}" stroke="${E.dk}" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M${sx},${sy} q${a1.toFixed(1)},${b1.toFixed(1)} ${a2.toFixed(1)},${b2.toFixed(1)}" stroke="${E.c1}" stroke-width="6.5" fill="none" stroke-linecap="round"/>
-  <g transform="translate(${(sx+a2-9).toFixed(1)} ${(sy+b2-12).toFixed(1)}) scale(.8)"><path d="${E.icon}" fill="${E.c2}" stroke="${E.dk}" stroke-width="1.6"/></g>`;
- }
- const ear=pick(['point','round','horn','ant','none']);
- const earG={
-  point:`<path d="M${cx-rx*.88},${cy-ry*.3} L${cx-rx*.72},${cy-ry-24} L${cx-rx*.12},${cy-ry*.92}Z" fill="${E.c1}" stroke="${E.dk}" stroke-width="2.4" stroke-linejoin="round"/><path d="M${cx-rx*.7},${cy-ry*.7} L${cx-rx*.68},${cy-ry-12} L${cx-rx*.35},${cy-ry*.9}Z" fill="${E.c2}" opacity=".7"/>`,
-  round:`<circle cx="${cx-rx*.62}" cy="${cy-ry*.82}" r="13" fill="${E.c1}" stroke="${E.dk}" stroke-width="2.4"/><circle cx="${cx-rx*.62}" cy="${cy-ry*.82}" r="6.5" fill="${E.c2}" opacity=".7"/>`,
-  horn:`<path d="M${cx-rx*.5},${cy-ry*.82} q-6,-22 -24,-28 q2,16 10,30z" fill="${E.c2}" stroke="${E.dk}" stroke-width="2.2" stroke-linejoin="round"/>`,
-  ant:`<line x1="${cx-rx*.3}" y1="${cy-ry*.9}" x2="${cx-rx*.55}" y2="${cy-ry-26}" stroke="${E.dk}" stroke-width="3" stroke-linecap="round"/><circle cx="${cx-rx*.55}" cy="${cy-ry-27}" r="5.5" fill="${E.c2}" stroke="${E.dk}" stroke-width="2"/>`,
-  none:''
- }[ear];
- if(earG)s+=earG+`<g transform="translate(200 0) scale(-1 1)">${earG}</g>`;
- if(r()<.7||t>=2){const z=1.2+t*.12;s+=`<g transform="translate(${(cx-12*z).toFixed(1)} ${(cy-ry-18*z+8).toFixed(1)}) scale(${z.toFixed(2)})"><path d="${E.icon}" fill="url(#y${u})" stroke="${E.dk}" stroke-width="1.5" stroke-linejoin="round"/></g>`}
- [-1,1].forEach(sd=>{s+=`<ellipse cx="${(cx+sd*rx*.45).toFixed(1)}" cy="${cy+ry-2}" rx="13" ry="8" fill="${E.c1}" stroke="${E.dk}" stroke-width="2.4"/>`;
-  s+=`<ellipse cx="${(cx+sd*rx*.98).toFixed(1)}" cy="${(cy+ry*.28).toFixed(1)}" rx="8" ry="12" transform="rotate(${sd*-22} ${(cx+sd*rx*.98).toFixed(1)} ${(cy+ry*.28).toFixed(1)})" fill="${E.c1}" stroke="${E.dk}" stroke-width="2.4"/>`});
- s+=`<ellipse cx="${cx}" cy="${cy}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" fill="url(#y${u})" stroke="${E.dk}" stroke-width="2.8"/>
- <ellipse cx="${cx}" cy="${(cy+ry*.36).toFixed(1)}" rx="${(rx*.6).toFixed(1)}" ry="${(ry*.55).toFixed(1)}" fill="#fff" opacity=".34"/>
- <ellipse cx="${(cx-rx*.35).toFixed(1)}" cy="${(cy-ry*.62).toFixed(1)}" rx="${(rx*.22).toFixed(1)}" ry="${(ry*.1).toFixed(1)}" fill="#fff" opacity=".45" transform="rotate(-22 ${(cx-rx*.35).toFixed(1)} ${(cy-ry*.62).toFixed(1)})"/>`;
- if(r()<.6)for(let k=0;k<3;k++)s+=`<circle cx="${(cx+rr(-.5,.5)*rx).toFixed(1)}" cy="${(cy-ry*rr(.5,.85)).toFixed(1)}" r="${rr(2,3.5).toFixed(1)}" fill="${E.dk}" opacity=".28"/>`;
- const ex=rx*.4,ey=cy-ry*.12,er=rr(6,8.5),es=pick(['n','n','angry','sleepy','wink']);
- [-1,1].forEach(sd=>{const x=cx+sd*ex;let st=es;if(es==='wink')st=sd<0?'n':'sleepy';
-  if(st==='sleepy'){s+=`<path d="M${(x-er).toFixed(1)},${ey.toFixed(1)} Q${x.toFixed(1)},${(ey+er).toFixed(1)} ${(x+er).toFixed(1)},${ey.toFixed(1)}" fill="none" stroke="${E.dk}" stroke-width="3.2" stroke-linecap="round"/>`}
-  else{s+=`<circle cx="${x.toFixed(1)}" cy="${ey.toFixed(1)}" r="${(er+1.6).toFixed(1)}" fill="#fff" stroke="${E.dk}" stroke-width="2"/><circle cx="${(x+sd*-1).toFixed(1)}" cy="${(ey+1).toFixed(1)}" r="${(er*.7).toFixed(1)}" fill="${t>=4?E.dk:'#14141c'}"/><circle cx="${(x-1.8).toFixed(1)}" cy="${(ey-2.2).toFixed(1)}" r="${(er*.26).toFixed(1)}" fill="#fff"/>`;
-   if(t>=4)s+=`<circle cx="${x.toFixed(1)}" cy="${ey.toFixed(1)}" r="${(er+3.5).toFixed(1)}" fill="none" stroke="${RC}" stroke-width="1.5" opacity=".9"/>`;
-   if(st==='angry')s+=`<line x1="${(x+sd*10).toFixed(1)}" y1="${(ey-er-6).toFixed(1)}" x2="${(x-sd*8).toFixed(1)}" y2="${(ey-er-1).toFixed(1)}" stroke="${E.dk}" stroke-width="3.4" stroke-linecap="round"/>`}
-  s+=`<circle cx="${(cx+sd*rx*.66).toFixed(1)}" cy="${(cy+ry*.16).toFixed(1)}" r="5.5" fill="#ff7a9a" opacity=".5"/>`});
- const my=cy+ry*.26,ms=pick(['smile','open','fang','cat']);
- if(ms==='smile')s+=`<path d="M${cx-9},${my.toFixed(1)} Q${cx},${(my+10).toFixed(1)} ${cx+9},${my.toFixed(1)}" fill="none" stroke="${E.dk}" stroke-width="2.8" stroke-linecap="round"/>`;
- if(ms==='open')s+=`<path d="M${cx-8},${my.toFixed(1)} Q${cx},${(my+17).toFixed(1)} ${cx+8},${my.toFixed(1)}Z" fill="${E.dk}" stroke="${E.dk}" stroke-width="2" stroke-linejoin="round"/><ellipse cx="${cx}" cy="${(my+8).toFixed(1)}" rx="4" ry="2.8" fill="#ff6b8a"/>`;
- if(ms==='fang')s+=`<path d="M${cx-10},${my.toFixed(1)} Q${cx},${(my+9).toFixed(1)} ${cx+10},${my.toFixed(1)}" fill="none" stroke="${E.dk}" stroke-width="2.8" stroke-linecap="round"/><path d="M${cx-6},${(my+2.5).toFixed(1)} l2.5,5 l2.5,-4z M${cx+6},${(my+2.5).toFixed(1)} l-2.5,5 l-2.5,-4z" fill="#fff" stroke="${E.dk}" stroke-width="1"/>`;
- if(ms==='cat')s+=`<path d="M${cx-10},${my.toFixed(1)} Q${cx-5},${(my+7).toFixed(1)} ${cx},${my.toFixed(1)} Q${cx+5},${(my+7).toFixed(1)} ${cx+10},${my.toFixed(1)}" fill="none" stroke="${E.dk}" stroke-width="2.6" stroke-linecap="round"/>`;
- if(t>=3)s+=`<path d="M${cx},${(cy-ry*.62).toFixed(1)} l5,6 l-5,8 l-5,-8z" fill="${RC}" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>`;
- if(t>=4)s+=`<ellipse cx="${cx}" cy="${(cy-ry-18).toFixed(1)}" rx="22" ry="6" fill="none" stroke="#ffe27a" stroke-width="3.2" opacity=".95"/>`;
- if(t>=2){for(let k=0;k<3+t;k++)s+=star4(rr(10,190).toFixed(1),rr(8,120).toFixed(1),rr(3,7).toFixed(1),'#fff',rr(.6,1).toFixed(2))}
- if(t>=5)for(let k=0;k<6;k++){const a=k/6*6.283;s+=star4((cx+Math.cos(a)*70).toFixed(1),(cy+Math.sin(a)*52).toFixed(1),6,'#fff',.95)}
- s+=`</svg>`;
- return s;
+/* ================= CARTE ARTISTE (Nouveau Design) ================= */
+function cardFront(c, extra=''){
+  // c est un objet artiste : { name, trackName, albumName, cover, tier, ... }
+  const R = RAR[c.tier];
+  const cover = c.cover || 'https://via.placeholder.com/300x300/1c1c1e/ffffff?text=NO+COVER';
+  
+  // Génère un motif de fond basé sur la cover (dominante colorée)
+  // Pour simplifier, on utilise un dégradé basé sur la rareté
+  
+  return `<div class="face front r${c.tier} e-${c.el||'ombre'} ${extra}" style="--rc:${R.color}">
+    <div class="cf" style="background: #111; padding: 0; gap: 0; box-shadow: inset 0 0 0 2px rgba(255,255,255,.1);">
+      
+      <!-- Top Bar : Nom de l'artiste -->
+      <div style="padding: 8px 10px 4px; display: flex; justify-content: space-between; align-items: center; background: linear-gradient(to bottom, rgba(0,0,0,.8), transparent);">
+        <div style="font-size: 11px; font-weight: 800; color: #fff; text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 80%; text-shadow: 0 1px 2px rgba(0,0,0,.8);">${c.name}</div>
+        <div style="display: flex; gap: 2px;">${rarIcon(c.tier, 10, '#fff')}</div>
+      </div>
+
+      <!-- Pochette d'album (Cover) -->
+      <div style="flex: 1; position: relative; overflow: hidden; background: #000;">
+        <img src="${cover}" alt="${c.albumName}" style="width: 100%; height: 100%; object-fit: cover; display: block;" loading="lazy" onerror="this.src='https://via.placeholder.com/300x300/1c1c1e/ffffff?text=NO+COVER'">
+        <!-- Effet de brillance sur la cover -->
+        <div style="position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255,255,255,.2) 0%, transparent 40%, transparent 60%, rgba(0,0,0,.4) 100%); pointer-events: none;"></div>
+        <!-- Badge "NEW" si nouvelle carte -->
+        ${c.isNew ? '<div class="new" style="position: absolute; top: 6px; right: 6px; z-index: 5;">NEW</div>' : ''}
+      </div>
+
+      <!-- Titre du morceau / Artiste -->
+      <div style="padding: 10px 10px 8px; background: linear-gradient(to top, #111, rgba(17,17,17,.9)); border-top: 1px solid rgba(255,255,255,.1);">
+        <div style="font-size: 14px; font-weight: 900; color: #fff; text-transform: uppercase; letter-spacing: -.01em; line-height: 1.1; margin-bottom: 2px; text-shadow: 0 1px 4px rgba(0,0,0,.6); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${c.trackName}</div>
+        <div style="font-size: 9px; font-weight: 600; color: rgba(255,255,255,.6); text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${c.albumName}</div>
+      </div>
+
+      <!-- Footer : Points & Rareté -->
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; background: rgba(0,0,0,.6); border-top: 1px solid rgba(255,255,255,.05);">
+        <div style="font-size: 9px; font-weight: 800; color: ${R.color}; text-transform: uppercase; letter-spacing: .05em;">${R.name}</div>
+        <div style="font-size: 12px; font-weight: 900; color: #fff;">${R.pts} PTS</div>
+      </div>
+
+    </div>
+    <div class="holo"></div>
+  </div>`;
 }
 
-function cardFront(c,extra=''){
- const E=EL[c.el],R=RAR[c.tier],p=PK[c.pack];
- return `<div class="face front r${c.tier} e-${c.el} ${extra}" style="--rc:${R.color}"><div class="cf">
- <div class="c-top"><div class="c-nm"><i class="eic" style="background:${E.c1}"><svg viewBox="0 0 24 24"><path d="${E.icon}" fill="#fff"/></svg></i><span>${c.name}</span></div><div class="c-hp">PV<b>${c.hp}</b></div></div>
- <div class="c-art">${creature(c)}</div>
- <div class="c-kind">${c.kind} · ${E.n}</div>
- <div class="c-atks">${c.atk.map(a=>`<div class="c-atk"><i class="eic sm" style="background:${E.c1}"><svg viewBox="0 0 24 24"><path d="${E.icon}" fill="#fff"/></svg></i><span>${a[0]}</span><b>${a[1]}</b></div>`).join('')}</div>
- <div class="c-foot"><span class="gems">${rarIcon(c.tier,13)}</span><span>${pad(c.num)}/${pad(p.total)}</span></div>
- </div><div class="holo"></div></div>`;
-}
 const CARD_BACK=`<div class="face back"><svg viewBox="0 0 250 350"><rect x="9" y="9" width="232" height="332" rx="17" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.5"/><rect x="17" y="17" width="216" height="316" rx="12" fill="none" stroke="rgba(110,160,255,.4)" stroke-width="1"/><circle cx="125" cy="170" r="78" fill="rgba(0,0,0,.28)" stroke="rgba(130,180,255,.55)" stroke-width="2"/><circle cx="125" cy="170" r="66" fill="none" stroke="rgba(255,255,255,.2)" stroke-dasharray="3 7"/><g transform="translate(61 106) scale(2)" style="filter:drop-shadow(0 0 10px rgba(80,170,255,.8))">${gemInner()}</g><text x="125" y="288" text-anchor="middle" font-size="14" font-weight="800" letter-spacing="9" fill="rgba(255,255,255,.7)" font-family="Inter,system-ui,sans-serif">AETHERIA</text></svg></div>`;
 const cardEl=c=>`<div class="card cq">${cardFront(c)}</div>`;
 
-/* ================= AUDIO ENGINE (inchangé, solide) ================= */
+/* ================= AUDIO ENGINE ================= */
 let AC=null;
 function A(){try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}return AC}
 function tone(f,d=.2,o={}){if(!S.sound)return;const a=A();if(!a)return;const t=a.currentTime+(o.at||0),os=a.createOscillator(),g=a.createGain();os.type=o.type||'sine';os.frequency.setValueAtTime(f,t);if(o.slide)os.frequency.exponentialRampToValueAtTime(Math.max(20,f*o.slide),t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(o.v||.12,t+(o.a||.01));g.gain.exponentialRampToValueAtTime(.0001,t+d);os.connect(g).connect(a.destination);os.start(t);os.stop(t+d+.05)}
@@ -746,11 +785,23 @@ function sheet(title,body,acts){
 }
 function closeSheet(){$('#sheet').classList.remove('on')}
 
-/* ================= tilt ================= */
+/* ================= Tilt (moins sensible) ================= */
 function attachTilt(host,getTilt){
- host.addEventListener('pointermove',e=>{const t=getTilt();if(!t)return;const r=host.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
-  t.style.setProperty('--rx',((.5-py)*18).toFixed(1)+'deg');t.style.setProperty('--ry',((px-.5)*22).toFixed(1)+'deg');t.style.setProperty('--mx',(px*100)+'%');t.style.setProperty('--my',(py*100)+'%');t.style.setProperty('--bx',(px*100)+'%')});
- host.addEventListener('pointerleave',()=>{const t=getTilt();if(!t)return;t.style.setProperty('--rx','0deg');t.style.setProperty('--ry','0deg')});
+  host.addEventListener('pointermove',e=>{
+    const t=getTilt();if(!t)return;
+    const r=host.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+    // Réduction de la sensibilité : max 8deg au lieu de 18/22
+    t.style.setProperty('--rx',((.5-py)*8).toFixed(1)+'deg');
+    t.style.setProperty('--ry',((px-.5)*10).toFixed(1)+'deg');
+    t.style.setProperty('--mx',(px*100)+'%');
+    t.style.setProperty('--my',(py*100)+'%');
+    t.style.setProperty('--bx',(px*100)+'%');
+  });
+  host.addEventListener('pointerleave',()=>{
+    const t=getTilt();if(!t)return;
+    t.style.setProperty('--rx','0deg');
+    t.style.setProperty('--ry','0deg');
+  });
 }
 
 /* ================= viewer ================= */
@@ -758,7 +809,7 @@ function showViewer(id){
  const c=CARD[id],R=RAR[c.tier],n=S.coll[id]||0;
  const v=$('#viewer');
  v.innerHTML=`<button class="vx">✕</button><div class="vcard cq"><div class="card"><div class="shk" style="transition:none"><div class="tilt">${cardFront(c)}</div></div></div></div>
- <div class="vinfo"><h3>${c.name}</h3><div class="vr" style="color:${R.color}">${rarIcon(c.tier,15)} ${R.name}</div><div class="vs">${PK[c.pack].sub} · ${R.pts} points · Possédée ×${n}</div></div>`;
+ <div class="vinfo"><h3>${c.name}</h3><div class="vr" style="color:${R.color}">${rarIcon(c.tier,15)} ${R.name}</div><div class="vs">${c.trackName} · ${c.albumName} · ${R.pts} points · Possédée ×${n}</div></div>`;
  v.classList.add('on');
  sfx.whoosh();
  const vc=v.querySelector('.vcard');attachTilt(vc,()=>vc.querySelector('.tilt'));
@@ -858,13 +909,13 @@ function renderColl(){
  $('#chipPack').innerHTML=`<button class="chip ${colF.pack==='all'?'on':''}" data-p="all">Tous</button>`+PACKS.map(p=>`<button class="chip ${colF.pack===p.id?'on':''}" data-p="${p.id}">${p.name}</button>`).join('');
  $('#chipRar').innerHTML=`<button class="chip ${colF.rar<0?'on':''}" data-r="-1">Toutes raretés</button>`+RAR.map((R,i)=>`<button class="chip ${colF.rar===i?'on':''}" data-r="${i}"><i style="background:${R.color}"></i>${R.name}</button>`).join('');
  const list=ALL.filter(c=>(colF.pack==='all'||c.pack===colF.pack)&&(colF.rar<0||c.tier===colF.rar));
- $('#grid').innerHTML=list.length?list.map(c=>S.coll[c.id]?`<button class="cell" data-id="${c.id}">${cardEl(c)}${S.coll[c.id]>1?`<span class="cnt">×${S.coll[c.id]}</span>`:''}</button>`:`<div class="cell"><div class="card cq"><div class="face ghost"><span>${pad(c.num)}</span><div class="gm">${rarIcon(c.tier,12,'#fff')}</div></div></div></div>`).join(''):'<div class="empty">Aucune carte ici.</div>';
+ $('#grid').innerHTML=list.length?list.map(c=>S.coll[c.id]?`<button class="cell" data-id="${c.id}">${cardEl(c)}${S.coll[c.id]>1?`<span class="cnt">×${S.coll[c.id]}</span>`:''}</button>`:`<div class="cell"><div class="card cq"><div class="face ghost"><span>?</span><div class="gm">${rarIcon(c.tier,12,'#fff')}</div></div></div></div>`).join(''):'<div class="empty">Aucune carte ici.</div>';
 }
 $('#chipPack').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;colF.pack=b.dataset.p;sfx.tick();renderColl()};
 $('#chipRar').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;colF.rar=+b.dataset.r;sfx.tick();renderColl()};
 $('#grid').onclick=e=>{const b=e.target.closest('.cell[data-id]');if(b)showViewer(b.dataset.id)};
 
-/* ================= SHOP (enrichie) ================= */
+/* ================= SHOP ================= */
 const dupCount=()=>{let n=0,v=0;ALL.forEach(c=>{const k=S.coll[c.id]||0;if(k>1){n+=k-1;v+=(k-1)*RAR[c.tier].dup}});return{n,v}};
 function renderShop(){
  renderTop();
@@ -908,7 +959,6 @@ function renderShop(){
  $('#buyOpen').onclick=()=>{if(S.diamonds<OPEN_COST)return toast('Pas assez de diamants');S.diamonds-=OPEN_COST;S.bonus++;save();sfx.coin();toast('+1 ouverture ajoutée');renderShop()};
  $('#recycle').onclick=()=>{const d=dupCount();if(!d.n)return;sheet('Recycler les doublons ?',`${d.n} carte${d.n>1?'s':''} en double seront échangées contre ${d.v} diamants. Un exemplaire de chaque carte est conservé.`,[{label:`Recycler · +${d.v} ${gemSVG(20)}`,fn:()=>{ALL.forEach(c=>{if((S.coll[c.id]||0)>1)S.coll[c.id]=1});S.diamonds+=d.v;save();sfx.coin();toast(`${gemSVG(18)} +${d.v} diamants`);renderShop()}},{label:'Annuler',cls:'sbtn g'}])};
  
- // Quêtes
  $$('[data-quest]').forEach(b=>b.onclick=()=>{
   const q=QUESTS.find(x=>x.id===b.dataset.quest);
   const st=S.quests[q.id];
@@ -920,9 +970,12 @@ function renderShop(){
  if($('#evClaim'))$('#evClaim').onclick=()=>{
   if(S.eventPoints>=300&&!S.eventClaimed){
    S.eventClaimed=true;S.diamonds+=200;
+   // Donne une carte mythique aléatoire
    const myth=ALL.filter(c=>c.tier===5);
-   const lucky=myth[Math.floor(Math.random()*myth.length)];
-   if(lucky)S.coll[lucky.id]=(S.coll[lucky.id]||0)+1;
+   if(myth.length){
+     const lucky=myth[Math.floor(Math.random()*myth.length)];
+     S.coll[lucky.id]=(S.coll[lucky.id]||0)+1;
+   }
    save();sfx.coin();toast('🏆 Récompense d\'événement réclamée !');renderShop();
   }
  };
@@ -933,7 +986,7 @@ function renderMe(){
  renderTop();
  const L=levelOf(S.points),lo=needFor(L),hi=needFor(L+1),owned=ALL.filter(c=>S.coll[c.id]).length,d=dupCount();
  const byT=RAR.map((R,i)=>({R,own:ALL.filter(c=>c.tier===i&&S.coll[c.id]).length,tot:ALL.filter(c=>c.tier===i).length}));
- $('#meBody').innerHTML=`<div class="me"><div class="avatar">${gemSVG(60)}</div><h2>Dresseur</h2><div class="lvl">Niveau ${L} · ${S.points.toLocaleString('fr-FR')} points</div><div class="bar"><i style="width:${(S.points-lo)/(hi-lo)*100}%"></i></div><div class="lvl" style="font-size:12px;margin-top:6px">${hi-S.points} pts avant le niveau ${L+1}</div></div>
+ $('#meBody').innerHTML=`<div class="me"><div class="avatar"><img src="${LOGO_URL}" alt="Avatar"></div><h2>Dresseur</h2><div class="lvl">Niveau ${L} · ${S.points.toLocaleString('fr-FR')} points</div><div class="bar"><i style="width:${(S.points-lo)/(hi-lo)*100}%"></i></div><div class="lvl" style="font-size:12px;margin-top:6px">${hi-S.points} pts avant le niveau ${L+1}</div></div>
  <div class="stats"><div class="stat"><small>Cartes uniques</small><b>${owned}</b></div><div class="stat"><small>Packs ouverts</small><b>${S.packs}</b></div><div class="stat"><small>Points</small><b>${S.points.toLocaleString('fr-FR')}</b></div><div class="stat"><small>Doublons</small><b>${d.n}</b></div></div>
  <h2 class="sec">Par rareté</h2>
  <div class="list">${byT.map(({R,own,tot},i)=>`<div class="row" style="flex-direction:column;align-items:stretch;gap:0"><div style="display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px"><span style="display:flex;gap:1px">${rarIcon(i,13)}</span>${R.name}<span style="margin-left:auto;color:var(--l2);font-size:14px;font-weight:500">${own}/${tot}</span></div><div class="rb"><i style="width:${own/tot*100}%;background:${R.color}"></i></div></div>`).join('')}</div>
@@ -949,7 +1002,7 @@ function renderMe(){
  $('#rst').onclick=()=>sheet('Tout réinitialiser ?','Ta collection, tes diamants et tes points seront définitivement effacés.',[{label:'Réinitialiser',cls:'sbtn r',fn:()=>{localStorage.removeItem(KEY);location.reload()}},{label:'Annuler',cls:'sbtn g'}]);
 }
 
-/* ================= FX engine (inchangé) ================= */
+/* ================= FX engine ================= */
 const fxc=$('#fx'),fxx=fxc.getContext('2d');let PS=[],fxRun=false,fxw=0,fxh=0;
 function fxResize(){const r=$('#stage').getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);fxw=r.width;fxh=r.height;fxc.width=fxw*dpr;fxc.height=fxh*dpr;fxx.setTransform(dpr,0,0,dpr,0,0)}
 window.addEventListener('resize',()=>{if($('#stage').classList.contains('show'))fxResize()});
@@ -986,7 +1039,7 @@ const pw=$('#packwrap');
 function drawPack(p){
  const roll=w=>{let x=Math.random()*100,i=0;for(;i<5;i++){x-=w[i];if(x<0)return i}return 5};
  const WA=RAR.map(r=>r.wa),WB=RAR.map(r=>r.wb),out=[];
- for(let s=0;s<5;s++){const t=roll(s<3?WA:WB),pool=p.byTier[t];out.push(Object.assign({},pool[Math.floor(Math.random()*pool.length)]))}
+ for(let s=0;s<5;s++){const t=roll(s<3?WA:WB);const pool=ALL.filter(c=>c.tier===t);out.push(Object.assign({},pool[Math.floor(Math.random()*pool.length)]))}
  return out.sort((a,b)=>a.tier-b.tier);
 }
 function commitPack(p){
@@ -996,7 +1049,6 @@ function commitPack(p){
  S.points+=pts;S.eventPoints+=eventPts;
  const after=levelOf(S.points);let reward=0;
  if(after>before){reward=(after-before)*LVL_REWARD;S.diamonds+=reward}
- // Quêtes
  updateQuest('open',1);
  if(cards.some(c=>c.tier>=2))updateQuest('rare',cards.filter(c=>c.tier>=2).length);
  if(cards.some(c=>c.tier>=3))updateQuest('epic',cards.filter(c=>c.tier>=3).length);
@@ -1180,11 +1232,66 @@ function showSummary(){
  renderTop();
 }
 
-/* ================= init ================= */
-initQuests();
-try{renderRates();renderHome()}catch(err){console.error('init error',err)}
+/* ================= INIT ================= */
+async function init(){
+  initQuests();
+  
+  // 1. Charger les données des artistes via Deezer
+  toast('Chargement des artistes...');
+  await loadAllArtists();
+  
+  // 2. Générer les cartes à partir des données chargées
+  ALL = []; CARD = {};
+  const tiers = [10, 8, 6, 4, 2, 1]; // Nombre de cartes par tier
+  
+  // Distribuer les artistes dans les tiers
+  // On mélange et on répartit
+  const shuffled = [...TARGET_ARTISTS].sort(() => Math.random() - 0.5);
+  let idx = 0;
+  
+  tiers.forEach((count, tier) => {
+    for (let k = 0; k < count; k++) {
+      if (idx >= shuffled.length) idx = 0; // Boucle si pas assez
+      const artistName = shuffled[idx++];
+      const data = S.artistCache[artistName] || { name: artistName, trackName: 'Top Hit', albumName: 'Album', cover: null };
+      
+      const c = {
+        id: 'card_' + artistName.replace(/\s/g, '_') + '_' + tier,
+        pack: PACKS[Math.floor(Math.random() * PACKS.length)].id, // Assigner un pack aléatoire
+        num: idx,
+        name: data.name,
+        trackName: data.trackName,
+        albumName: data.albumName,
+        cover: data.cover,
+        tier: tier,
+        el: 'ombre', // Couleur par défaut
+        isNew: false
+      };
+      ALL.push(c);
+      CARD[c.id] = c;
+    }
+  });
+  
+  // Mettre à jour les compteurs des packs
+  PACKS.forEach(p => {
+    p.total = ALL.filter(c => c.pack === p.id).length;
+    p.byTier = tiers.map((_, t) => ALL.filter(c => c.pack === p.id && c.tier === t));
+  });
+  
+  // 3. Rendre l'UI
+  try {
+    renderRates();
+    renderHome();
+    toast('Prêt à jouer !');
+  } catch (err) {
+    console.error('init error', err);
+  }
+}
 
-let musicStarted=false;
+// Lancer l'init
+init();
+
+let musicStarted = false;
 function tryStartMusic(){if(!musicStarted&&S.music){startMusic();musicStarted=true}}
 document.addEventListener('pointerdown',tryStartMusic,{once:true});
 document.addEventListener('keydown',tryStartMusic,{once:true});
